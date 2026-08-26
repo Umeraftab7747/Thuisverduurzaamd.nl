@@ -133,6 +133,24 @@ export const Footer: React.FC = () => {
             </Link>
           </div>
         </div>
+
+        {/* Powered by ROAS Solutions */}
+        <div className="mt-8 pt-6 border-t border-[#1f3b2d]/50 flex items-center justify-center">
+          <a
+            href="https://roassolutions.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2.5 text-xs text-[#d1fae5]/70 hover:text-white transition-all duration-200 group"
+          >
+            <span>Powered by</span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="https://roassolutions.com/wp-content/uploads/2025/10/roas-solution-logo.png"
+              alt="ROAS Solutions Logo"
+              className="h-5 w-auto object-contain brightness-0 invert opacity-80 group-hover:opacity-100 transition-opacity"
+            />
+          </a>
+        </div>
       </div>
     </footer>
   );
