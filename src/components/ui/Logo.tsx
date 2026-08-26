@@ -13,19 +13,19 @@ export const Logo: React.FC<LogoProps> = ({ className = "", variant = "default" 
   return (
     <Link
       href="/"
-      className={`inline-flex items-center gap-3 group focus:outline-none ${className}`}
+      className={`inline-flex items-center group focus:outline-none ${className}`}
       aria-label="Thuisverduurzaamd - Home"
     >
-      <div className="relative h-10 w-auto flex items-center">
+      <div className="relative h-14 sm:h-16 md:h-18 w-56 sm:w-64 md:w-72 flex items-center">
         <Image
           src="/Logo/Opera Snapshot_2026-08-27_041613_drive.google.com.png"
           alt="Thuisverduurzaamd Logo"
-          width={190}
-          height={48}
+          fill
           priority
-          className={`h-9 md:h-10 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02] ${
+          className={`object-contain object-left transition-transform duration-200 group-hover:scale-[1.02] ${
             isLight ? "brightness-0 invert drop-shadow-xs" : ""
           }`}
+          sizes="(max-width: 640px) 224px, (max-width: 768px) 256px, 288px"
         />
       </div>
     </Link>

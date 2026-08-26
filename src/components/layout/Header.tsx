@@ -42,8 +42,8 @@ export const Header: React.FC = () => {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-250 ${
         isScrolled
-          ? "bg-white/95 backdrop-blur-md shadow-xs border-b border-[#e2e8e3] py-3.5"
-          : "bg-[#faf9f5]/90 backdrop-blur-xs py-5 border-b border-transparent"
+          ? "bg-white/95 backdrop-blur-md shadow-xs border-b border-[#e2e8e3] py-2 sm:py-2.5"
+          : "bg-[#faf9f5]/90 backdrop-blur-xs py-3 sm:py-4 border-b border-transparent"
       }`}
     >
       <div className="container-custom flex items-center justify-between">
