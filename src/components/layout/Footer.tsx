@@ -16,8 +16,7 @@ export const Footer: React.FC = () => {
           {/* Brand & Purpose Col */}
           <div className="lg:col-span-4 flex flex-col justify-between">
             <div>
-              <Logo variant="light" />
-              <p className="mt-5 text-[#d1fae5]/80 text-sm leading-relaxed max-w-sm">
+              <p className="text-[#d1fae5]/85 text-sm sm:text-base leading-relaxed max-w-sm">
                 Thuisverduurzaamd helpt Nederlandse woningeigenaren met vakkundige woningisolatie en professionele subsidiebegeleiding (o.a. ISDE). Eén vast aanspreekpunt voor een comfortabeler en energiezuiniger huis.
               </p>
             </div>
@@ -135,19 +134,19 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Powered by ROAS Solutions */}
-        <div className="mt-8 pt-6 border-t border-[#1f3b2d]/50 flex items-center justify-center">
+        <div className="mt-10 pt-8 border-t border-[#1f3b2d]/60 flex items-center justify-center">
           <a
             href="https://roassolutions.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2.5 text-xs text-[#d1fae5]/70 hover:text-white transition-all duration-200 group"
+            className="inline-flex items-center gap-3.5 text-sm sm:text-base font-semibold text-[#d1fae5]/85 hover:text-white transition-all duration-200 group px-4 py-2 rounded-xl hover:bg-white/5"
           >
             <span>Powered by</span>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="https://roassolutions.com/wp-content/uploads/2025/10/roas-solution-logo.png"
               alt="ROAS Solutions Logo"
-              className="h-5 w-auto object-contain brightness-0 invert opacity-80 group-hover:opacity-100 transition-opacity"
+              className="h-7 sm:h-8 w-auto object-contain brightness-0 invert opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all"
             />
           </a>
         </div>
