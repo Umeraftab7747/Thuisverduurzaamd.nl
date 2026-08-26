@@ -34,6 +34,16 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  icons: {
+    icon: [
+      { url: "/Logo/fav.png" },
+      { url: "/favicon.png" },
+      { url: "/favicon.ico" }
+    ],
+    apple: [
+      { url: "/Logo/fav.png" }
+    ]
+  },
 };
 
 export default function RootLayout({
