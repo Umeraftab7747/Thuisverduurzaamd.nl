@@ -1,0 +1,139 @@
+"use client";
+
+import React from "react";
+import Link from "next/link";
+import { Logo } from "@/components/ui/Logo";
+import { siteConfig, getWhatsAppUrl, servicesData } from "@/config/site";
+import { trackWhatsAppClick } from "@/lib/analytics";
+import { MessageSquare, ArrowUpRight, ShieldCheck, Mail, MapPin, Clock } from "lucide-react";
+
+export const Footer: React.FC = () => {
+  return (
+    <footer className="bg-[#0d2b1d] text-white pt-16 pb-12 border-t border-[#1f3b2d]">
+      <div className="container-custom">
+        {/* Main Footer Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-14 border-b border-[#1f3b2d]">
+          {/* Brand & Purpose Col */}
+          <div className="lg:col-span-4 flex flex-col justify-between">
+            <div>
+              <Logo variant="light" />
+              <p className="mt-5 text-[#d1fae5]/80 text-sm leading-relaxed max-w-sm">
+                Thuisverduurzaamd helpt Nederlandse woningeigenaren met vakkundige woningisolatie en professionele subsidiebegeleiding (o.a. ISDE). Eén vast aanspreekpunt voor een comfortabeler en energiezuiniger huis.
+              </p>
+            </div>
+
+            <div className="mt-8 pt-6 border-t border-[#1f3b2d]/60">
+              <a
+                href={getWhatsAppUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackWhatsAppClick({ ctaLocation: "footer" })}
+                className="inline-flex items-center gap-2.5 bg-[#84cc16] hover:bg-[#a3e635] text-[#0d2b1d] font-semibold text-sm px-4 py-2.5 rounded-lg transition-colors"
+              >
+                <MessageSquare className="w-4 h-4 text-[#0d2b1d]" />
+                <span>Stel een vraag via WhatsApp</span>
+              </a>
+            </div>
+          </div>
+
+          {/* Quick Nav Links */}
+          <div className="lg:col-span-2">
+            <h3 className="text-white font-semibold text-sm tracking-wider uppercase mb-4">
+              Navigatie
+            </h3>
+            <ul className="space-y-2.5 text-sm text-[#d1fae5]/75">
+              <li>
+                <Link href="/" className="hover:text-white transition-colors">
+                  Home
+                </Link>
+              </li>
+              <li>
+                <Link href="/over-ons" className="hover:text-white transition-colors">
+                  Over ons
+                </Link>
+              </li>
+              <li>
+                <Link href="/#woningcheck" className="hover:text-white transition-colors">
+                  Gratis woningcheck
+                </Link>
+              </li>
+              <li>
+                <Link href="/advies-nieuws" className="hover:text-white transition-colors">
+                  Advies & Nieuws
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="hover:text-white transition-colors">
+                  Contact
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Isolatie Diensten Links */}
+          <div className="lg:col-span-3">
+            <h3 className="text-white font-semibold text-sm tracking-wider uppercase mb-4">
+              Isolatiemaatregelen
+            </h3>
+            <ul className="space-y-2.5 text-sm text-[#d1fae5]/75">
+              {servicesData.map((s) => (
+                <li key={s.id}>
+                  <Link href={`/${s.slug}`} className="hover:text-white transition-colors flex items-center gap-1 group">
+                    <span>{s.title}</span>
+                    <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity text-[#84cc16]" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Practical Info & Transparency */}
+          <div className="lg:col-span-3">
+            <h3 className="text-white font-semibold text-sm tracking-wider uppercase mb-4">
+              Bereikbaarheid & Info
+            </h3>
+            <ul className="space-y-3 text-sm text-[#d1fae5]/80">
+              <li className="flex items-start gap-2.5">
+                <MapPin className="w-4 h-4 text-[#84cc16] mt-0.5 shrink-0" />
+                <span>Werkgebied: {siteConfig.region}</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Clock className="w-4 h-4 text-[#84cc16] mt-0.5 shrink-0" />
+                <span>{siteConfig.openingHours}</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Mail className="w-4 h-4 text-[#84cc16] mt-0.5 shrink-0" />
+                <span>{siteConfig.email}</span>
+              </li>
+              <li className="flex items-start gap-2.5 pt-2">
+                <ShieldCheck className="w-4 h-4 text-[#84cc16] mt-0.5 shrink-0" />
+                <span className="text-xs text-[#d1fae5]/70">
+                  Subsidiebegeleiding conform de geldende RVO en ISDE richtlijnen.
+                </span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        {/* Bottom Legal & Copyright */}
+        <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[#d1fae5]/60">
+          <div className="flex items-center gap-6">
+            <span>© {new Date().getFullYear()} Thuisverduurzaamd. Alle rechten voorbehouden.</span>
+          </div>
+
+          <div className="flex items-center gap-6">
+            <Link href="/privacybeleid" className="hover:text-white transition-colors">
+              Privacybeleid
+            </Link>
+            <Link href="/privacybeleid#cookies" className="hover:text-white transition-colors">
+              Cookiebeleid
+            </Link>
+            <Link href="/privacybeleid#voorwaarden" className="hover:text-white transition-colors">
+              Algemene voorwaarden
+            </Link>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+};
