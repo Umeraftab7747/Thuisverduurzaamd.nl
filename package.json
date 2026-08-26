@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:export": "powershell -Command \"if (Test-Path 'src\\app\\api') { Move-Item 'src\\app\\api' 'src\\app\\_api' }; next build; if (Test-Path 'src\\app\\_api') { Move-Item 'src\\app\\_api' 'src\\app\\api' }; Copy-Item 'public\\.htaccess' 'out\\.htaccess' -ErrorAction SilentlyContinue\"",
     "start": "next start",
     "lint": "eslint"
   },
