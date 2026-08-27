@@ -1,5 +1,4 @@
 import React from "react";
-import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
 export const SubsidyEducation: React.FC = () => {
@@ -31,12 +30,12 @@ export const SubsidyEducation: React.FC = () => {
       <div className="container-custom">
         {/* Header */}
         <div className="max-w-2xl mb-12 lg:mb-16">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#1b633f] block mb-2">
-            Subsidietraject (ISDE)
-          </span>
           <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-bold text-[#0d2b1d] tracking-tight leading-tight">
-            Isoleren én kijken welke subsidie mogelijk is
+            Subsidietraject (ISDE)
           </h2>
+          <p className="mt-3 text-base text-[#4a5c53] sm:text-lg">
+            Isoleren én kijken welke subsidie mogelijk is
+          </p>
         </div>
 
         {/* Horizontal Process on Desktop / Vertical Timeline on Mobile */}

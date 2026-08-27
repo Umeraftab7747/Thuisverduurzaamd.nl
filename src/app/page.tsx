@@ -6,7 +6,6 @@ import { ServicesGrid } from "@/components/sections/ServicesGrid";
 import { HouseSystemDiagram } from "@/components/sections/HouseSystemDiagram";
 import { SubsidyEducation } from "@/components/sections/SubsidyEducation";
 import { Benefits } from "@/components/sections/Benefits";
-import { HowItWorks } from "@/components/sections/HowItWorks";
 import { LeadForm } from "@/components/forms/LeadForm";
 import { FAQSection } from "@/components/sections/FAQSection";
 import { DarkCTASection } from "@/components/sections/DarkCTASection";
@@ -39,20 +38,17 @@ export default function HomePage() {
       {/* 7. Benefits */}
       <Benefits />
 
-      {/* 8. How It Works (4 steps) */}
-      <HowItWorks />
-
-      {/* 9. Conversion Section: #woningcheck Form */}
-      <section className="section-py bg-[#faf9f5]">
-        <div className="container-custom max-w-4xl">
+      {/* 8. Conversion Section: #woningcheck Form */}
+      <section className="section-py bg-white">
+        <div className="container-custom max-w-5xl">
           <LeadForm sourceContext="homepage" />
         </div>
       </section>
 
-      {/* 10. FAQ Accordion */}
+      {/* 9. FAQ Accordion */}
       <FAQSection />
 
-      {/* 11. Final Dark Conversion Banner */}
+      {/* 10. Final Dark Conversion Banner */}
       <DarkCTASection />
     </>
   );

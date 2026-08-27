@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { captureUTMParams } from "@/lib/utm";
 import { trackFormSubmitSuccess } from "@/lib/analytics";
-import { CheckCircle2, AlertCircle, Loader2, ArrowRight, Shield } from "lucide-react";
+import { AlertCircle, Loader2 } from "lucide-react";
 
 interface LeadFormProps {
   defaultService?: string;
@@ -139,25 +139,25 @@ export const LeadForm: React.FC<LeadFormProps> = ({
   return (
     <div
       id="woningcheck"
-      className={`bg-white rounded-2xl border border-[#e2e8e3] p-6 sm:p-8 md:p-10 shadow-xs ${className}`}
+      className={`border-y border-[#d9dfda] bg-white py-8 sm:py-10 ${className}`}
     >
-      <div className="mb-6">
-        <h3 className="text-2xl sm:text-3xl font-bold text-[#0d2b1d] tracking-tight">
+      <div className="mb-10 grid gap-3 border-b border-[#d9dfda] pb-7 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-10">
+        <h3 className="text-3xl font-bold leading-tight tracking-tight text-[#0d2b1d]">
           Doe de gratis woningcheck
         </h3>
-        <p className="text-[#4a5c53] text-sm sm:text-base mt-2">
+        <p className="max-w-2xl text-sm leading-relaxed text-[#4a5c53] sm:text-base md:pt-1">
           Laat uw gegevens achter. We bekijken welke isolatiemogelijkheden bij uw woning passen en nemen persoonlijk contact met u op.
         </p>
       </div>
 
       {serverError && (
-        <div className="mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-sm flex items-start gap-3">
+        <div className="mb-7 flex items-start gap-3 border-l-2 border-red-600 bg-red-50 px-4 py-3 text-sm text-red-800">
           <AlertCircle className="w-5 h-5 text-red-600 mt-0.5 shrink-0" />
           <div>{serverError}</div>
         </div>
       )}
 
-      <form onSubmit={handleSubmit} noValidate className="space-y-5">
+      <form onSubmit={handleSubmit} noValidate className="space-y-9">
         {/* Honeypot hidden input */}
         <div className="hidden" aria-hidden="true">
           <label htmlFor="website_hp">Laat dit veld leeg</label>
@@ -173,10 +173,10 @@ export const LeadForm: React.FC<LeadFormProps> = ({
         </div>
 
         {/* Group 1: Uw woning */}
-        <div>
-          <h4 className="text-sm font-bold text-[#0d2b1d] uppercase tracking-wider mb-3 pb-2 border-b border-[#e2e8e3]">
+        <fieldset className="space-y-6">
+          <legend className="mb-6 w-full border-b border-[#d9dfda] pb-3 text-lg font-semibold text-[#0d2b1d]">
             Uw woning
-          </h4>
+          </legend>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div>
               <label
@@ -190,10 +190,10 @@ export const LeadForm: React.FC<LeadFormProps> = ({
                 name="wozRange"
                 value={formData.wozRange}
                 onChange={handleChange}
-                className={`w-full min-h-[48px] px-3.5 py-2.5 rounded-lg border bg-[#faf9f5] text-[#0c1a13] text-sm focus:bg-white focus:outline-none focus:ring-2 transition-colors ${
+                className={`min-h-11 w-full rounded-none border-0 border-b bg-transparent px-0 py-2 text-sm text-[#0c1a13] transition-colors focus:ring-0 ${
                   errors.wozRange
-                    ? "border-red-400 focus:ring-red-300"
-                    : "border-[#e2e8e3] focus:ring-[#84cc16] focus:border-[#1b633f]"
+                    ? "border-red-500"
+                    : "border-[#aebbb2] focus:border-[#1b633f]"
                 }`}
               >
                 <option value="">Selecteer een indicatie...</option>
@@ -224,10 +224,10 @@ export const LeadForm: React.FC<LeadFormProps> = ({
                 name="energyLabel"
                 value={formData.energyLabel}
                 onChange={handleChange}
-                className={`w-full min-h-[48px] px-3.5 py-2.5 rounded-lg border bg-[#faf9f5] text-[#0c1a13] text-sm focus:bg-white focus:outline-none focus:ring-2 transition-colors ${
+                className={`min-h-11 w-full rounded-none border-0 border-b bg-transparent px-0 py-2 text-sm text-[#0c1a13] transition-colors focus:ring-0 ${
                   errors.energyLabel
-                    ? "border-red-400 focus:ring-red-300"
-                    : "border-[#e2e8e3] focus:ring-[#84cc16] focus:border-[#1b633f]"
+                    ? "border-red-500"
+                    : "border-[#aebbb2] focus:border-[#1b633f]"
                 }`}
               >
                 <option value="">Selecteer energielabel...</option>
@@ -248,7 +248,6 @@ export const LeadForm: React.FC<LeadFormProps> = ({
               )}
             </div>
           </div>
-        </div>
 
         {/* Postcode, Huisnummer & Toevoeging */}
         <div className="grid grid-cols-1 sm:grid-cols-12 gap-4">
@@ -264,10 +263,10 @@ export const LeadForm: React.FC<LeadFormProps> = ({
               value={formData.postcode}
               onChange={handleChange}
               maxLength={7}
-              className={`w-full min-h-[48px] px-3.5 py-2.5 rounded-lg border bg-[#faf9f5] text-[#0c1a13] text-sm uppercase placeholder:normal-case placeholder:text-gray-400 focus:bg-white focus:outline-none focus:ring-2 transition-colors ${
+              className={`min-h-11 w-full rounded-none border-0 border-b bg-transparent px-0 py-2 text-sm uppercase text-[#0c1a13] transition-colors placeholder:normal-case placeholder:text-[#8b9890] focus:ring-0 ${
                 errors.postcode
-                  ? "border-red-400 focus:ring-red-300"
-                  : "border-[#e2e8e3] focus:ring-[#84cc16] focus:border-[#1b633f]"
+                  ? "border-red-500"
+                  : "border-[#aebbb2] focus:border-[#1b633f]"
               }`}
             />
             {errors.postcode && (
@@ -289,10 +288,10 @@ export const LeadForm: React.FC<LeadFormProps> = ({
               placeholder="12"
               value={formData.houseNumber}
               onChange={handleChange}
-              className={`w-full min-h-[48px] px-3.5 py-2.5 rounded-lg border bg-[#faf9f5] text-[#0c1a13] text-sm placeholder:text-gray-400 focus:bg-white focus:outline-none focus:ring-2 transition-colors ${
+              className={`min-h-11 w-full rounded-none border-0 border-b bg-transparent px-0 py-2 text-sm text-[#0c1a13] transition-colors placeholder:text-[#8b9890] focus:ring-0 ${
                 errors.houseNumber
-                  ? "border-red-400 focus:ring-red-300"
-                  : "border-[#e2e8e3] focus:ring-[#84cc16] focus:border-[#1b633f]"
+                  ? "border-red-500"
+                  : "border-[#aebbb2] focus:border-[#1b633f]"
               }`}
             />
             {errors.houseNumber && (
@@ -314,7 +313,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({
               placeholder="A / bis"
               value={formData.addition}
               onChange={handleChange}
-              className="w-full min-h-[48px] px-3.5 py-2.5 rounded-lg border border-[#e2e8e3] bg-[#faf9f5] text-[#0c1a13] text-sm placeholder:text-gray-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#84cc16] focus:border-[#1b633f] transition-colors"
+              className="min-h-11 w-full rounded-none border-0 border-b border-[#aebbb2] bg-transparent px-0 py-2 text-sm text-[#0c1a13] transition-colors placeholder:text-[#8b9890] focus:border-[#1b633f] focus:ring-0"
             />
           </div>
         </div>
@@ -331,10 +330,10 @@ export const LeadForm: React.FC<LeadFormProps> = ({
             placeholder="Kerkstraat"
             value={formData.street}
             onChange={handleChange}
-            className={`w-full min-h-[48px] px-3.5 py-2.5 rounded-lg border bg-[#faf9f5] text-[#0c1a13] text-sm placeholder:text-gray-400 focus:bg-white focus:outline-none focus:ring-2 transition-colors ${
+            className={`min-h-11 w-full rounded-none border-0 border-b bg-transparent px-0 py-2 text-sm text-[#0c1a13] transition-colors placeholder:text-[#8b9890] focus:ring-0 ${
               errors.street
-                ? "border-red-400 focus:ring-red-300"
-                : "border-[#e2e8e3] focus:ring-[#84cc16] focus:border-[#1b633f]"
+                ? "border-red-500"
+                : "border-[#aebbb2] focus:border-[#1b633f]"
             }`}
           />
           {errors.street && (
@@ -344,12 +343,13 @@ export const LeadForm: React.FC<LeadFormProps> = ({
             </p>
           )}
         </div>
+        </fieldset>
 
         {/* Group 2: Uw gegevens */}
-        <div className="pt-2">
-          <h4 className="text-sm font-bold text-[#0d2b1d] uppercase tracking-wider mb-3 pb-2 border-b border-[#e2e8e3]">
+        <fieldset>
+          <legend className="mb-6 w-full border-b border-[#d9dfda] pb-3 text-lg font-semibold text-[#0d2b1d]">
             Uw gegevens
-          </h4>
+          </legend>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div>
               <label htmlFor="phone" className="block text-sm font-semibold text-[#0d2b1d] mb-1.5">
@@ -362,10 +362,10 @@ export const LeadForm: React.FC<LeadFormProps> = ({
                 placeholder="06 12345678"
                 value={formData.phone}
                 onChange={handleChange}
-                className={`w-full min-h-[48px] px-3.5 py-2.5 rounded-lg border bg-[#faf9f5] text-[#0c1a13] text-sm placeholder:text-gray-400 focus:bg-white focus:outline-none focus:ring-2 transition-colors ${
+                className={`min-h-11 w-full rounded-none border-0 border-b bg-transparent px-0 py-2 text-sm text-[#0c1a13] transition-colors placeholder:text-[#8b9890] focus:ring-0 ${
                   errors.phone
-                    ? "border-red-400 focus:ring-red-300"
-                    : "border-[#e2e8e3] focus:ring-[#84cc16] focus:border-[#1b633f]"
+                    ? "border-red-500"
+                    : "border-[#aebbb2] focus:border-[#1b633f]"
                 }`}
               />
               {errors.phone && (
@@ -387,10 +387,10 @@ export const LeadForm: React.FC<LeadFormProps> = ({
                 placeholder="uw.naam@voorbeeld.nl"
                 value={formData.email}
                 onChange={handleChange}
-                className={`w-full min-h-[48px] px-3.5 py-2.5 rounded-lg border bg-[#faf9f5] text-[#0c1a13] text-sm placeholder:text-gray-400 focus:bg-white focus:outline-none focus:ring-2 transition-colors ${
+                className={`min-h-11 w-full rounded-none border-0 border-b bg-transparent px-0 py-2 text-sm text-[#0c1a13] transition-colors placeholder:text-[#8b9890] focus:ring-0 ${
                   errors.email
-                    ? "border-red-400 focus:ring-red-300"
-                    : "border-[#e2e8e3] focus:ring-[#84cc16] focus:border-[#1b633f]"
+                    ? "border-red-500"
+                    : "border-[#aebbb2] focus:border-[#1b633f]"
                 }`}
               />
               {errors.email && (
@@ -401,17 +401,17 @@ export const LeadForm: React.FC<LeadFormProps> = ({
               )}
             </div>
           </div>
-        </div>
+        </fieldset>
 
         {/* Privacy Consent Checkbox */}
-        <div className="pt-2">
+        <div className="border-t border-[#d9dfda] pt-6">
           <label className="flex items-start gap-3 cursor-pointer select-none">
             <input
               type="checkbox"
               name="consent"
               checked={formData.consent}
               onChange={handleChange}
-              className="mt-1 w-4 h-4 rounded-sm text-[#1b633f] border-[#e2e8e3] focus:ring-[#84cc16]"
+              className="mt-0.5 h-4 w-4 rounded-none border-[#8b9890] text-[#1b633f] focus:ring-[#84cc16]"
             />
             <span className="text-xs text-[#4a5c53] leading-relaxed">
               Ik ga akkoord met het{" "}
@@ -434,11 +434,11 @@ export const LeadForm: React.FC<LeadFormProps> = ({
         </div>
 
         {/* Submit Button & Reassurance */}
-        <div className="pt-3">
+        <div className="flex flex-col items-start gap-3 pt-1 sm:flex-row sm:items-center sm:gap-5">
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full flex items-center justify-center gap-2.5 bg-[#1b633f] hover:bg-[#16402c] active:bg-[#0d2b1d] text-white font-semibold text-base py-3.5 px-6 rounded-xl transition-all duration-150 shadow-xs hover:shadow-md disabled:opacity-75 disabled:cursor-not-allowed cursor-pointer"
+            className="inline-flex w-full min-w-[240px] items-center justify-center bg-[#1b633f] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#16402c] active:bg-[#0d2b1d] disabled:cursor-not-allowed disabled:opacity-75 sm:w-auto"
           >
             {isSubmitting ? (
               <>
@@ -446,15 +446,12 @@ export const LeadForm: React.FC<LeadFormProps> = ({
                 <span>Gegevens verwerken...</span>
               </>
             ) : (
-              <>
-                <span>Bekijk mijn mogelijkheden</span>
-                <ArrowRight className="w-5 h-5" />
-              </>
+              <span>Bekijk mijn mogelijkheden</span>
             )}
           </button>
 
-          <p className="text-center text-xs text-[#4a5c53] mt-3">
-            Geen verplichtingen. We nemen persoonlijk contact met u op.
+          <p className="max-w-sm text-xs leading-relaxed text-[#4a5c53]">
+            Vrijblijvend. We nemen persoonlijk contact met u op.
           </p>
         </div>
       </form>

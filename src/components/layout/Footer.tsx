@@ -2,7 +2,6 @@
 
 import React from "react";
 import Link from "next/link";
-import { Logo } from "@/components/ui/Logo";
 import { siteConfig, getWhatsAppUrl, servicesData } from "@/config/site";
 import { trackWhatsAppClick } from "@/lib/analytics";
 import { MessageSquare, ArrowUpRight, ShieldCheck, Mail, MapPin, Clock } from "lucide-react";
@@ -11,6 +10,38 @@ export const Footer: React.FC = () => {
   return (
     <footer className="bg-[#0d2b1d] text-white pt-16 pb-12 border-t border-[#1f3b2d]">
       <div className="container-custom">
+        {/* Isolatie Partner */}
+        <section aria-labelledby="isolatie-partner-title" className="pb-12">
+          <div className="mx-auto flex max-w-3xl items-center gap-4 sm:gap-7">
+            <span aria-hidden="true" className="h-px flex-1 bg-[#d1fae5]/30" />
+            <h2
+              id="isolatie-partner-title"
+              className="shrink-0 text-sm font-semibold tracking-wide text-[#d1fae5]/85 sm:text-base"
+            >
+              Isolatie Partner
+            </h2>
+            <span aria-hidden="true" className="h-px flex-1 bg-[#d1fae5]/30" />
+          </div>
+
+          <a
+            href="https://blommestein.nl/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Bezoek Blommestein Gevelonderhoud en Isolatie"
+            className="mx-auto mt-6 flex max-w-2xl items-center justify-center bg-white px-6 py-5 transition-opacity hover:opacity-95 sm:px-10 sm:py-7"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="https://blommestein.nl/wp-content/uploads/2019/09/Blommestein_gevelonderhoud_isolatie-1024x206.png"
+              alt="Blommestein Gevelonderhoud en Isolatie"
+              width="1024"
+              height="206"
+              loading="lazy"
+              className="h-auto w-full max-w-[520px] object-contain"
+            />
+          </a>
+        </section>
+
         {/* Main Footer Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-14 border-b border-[#1f3b2d]">
           {/* Brand & Purpose Col */}

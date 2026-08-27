@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { getWhatsAppUrl } from "@/config/site";
 import { trackWhatsAppClick } from "@/lib/analytics";
-import { MessageSquare, ArrowRight, ShieldCheck, Zap, Coins, Check } from "lucide-react";
+import { MessageSquare, ArrowRight, Check } from "lucide-react";
 
 export const Hero: React.FC = () => {
   return (
@@ -23,27 +23,6 @@ export const Hero: React.FC = () => {
               <p className="text-lg sm:text-xl text-[#4a5c53] leading-relaxed max-w-xl font-normal pt-1">
                 Wij isoleren uw woning en begeleiden u bij de subsidieaanvraag. Van eerste woningcheck tot gecertificeerde uitvoering.
               </p>
-            </div>
-
-            {/* Concise 3-Key Value Pills: Visual explanation with minimal text */}
-            <div className="grid grid-cols-3 gap-3 pt-1">
-              <div className="bg-white p-3.5 rounded-xl border border-[#e2e8e3] hover:border-[#1b633f] transition-all duration-200 shadow-2xs hover-lift">
-                <ShieldCheck className="w-5 h-5 text-[#1b633f] mb-1.5" />
-                <div className="font-bold text-xs sm:text-sm text-[#0d2b1d] leading-tight">Vakkundig</div>
-                <div className="text-[11px] text-[#4a5c53] mt-0.5">Erkend netwerk</div>
-              </div>
-
-              <div className="bg-white p-3.5 rounded-xl border border-[#e2e8e3] hover:border-[#1b633f] transition-all duration-200 shadow-2xs hover-lift">
-                <Coins className="w-5 h-5 text-[#1b633f] mb-1.5" />
-                <div className="font-bold text-xs sm:text-sm text-[#0d2b1d] leading-tight">ISDE Hulp</div>
-                <div className="text-[11px] text-[#4a5c53] mt-0.5">Aanvraagservice</div>
-              </div>
-
-              <div className="bg-white p-3.5 rounded-xl border border-[#e2e8e3] hover:border-[#1b633f] transition-all duration-200 shadow-2xs hover-lift">
-                <Zap className="w-5 h-5 text-[#1b633f] mb-1.5" />
-                <div className="font-bold text-xs sm:text-sm text-[#0d2b1d] leading-tight">Comfort</div>
-                <div className="text-[11px] text-[#4a5c53] mt-0.5">Direct warmer</div>
-              </div>
             </div>
 
             {/* Action Buttons */}

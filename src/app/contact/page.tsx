@@ -3,7 +3,7 @@ import { Metadata } from "next";
 import { siteConfig, getWhatsAppUrl } from "@/config/site";
 import { LeadForm } from "@/components/forms/LeadForm";
 import { DarkCTASection } from "@/components/sections/DarkCTASection";
-import { MessageSquare, Mail, MapPin, Clock, ShieldCheck, Phone } from "lucide-react";
+import { MessageSquare, Mail, MapPin, Clock } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Contact | Thuisverduurzaamd",
@@ -104,9 +104,7 @@ export default function ContactPage() {
 
             {/* Right: Modular Lead Form */}
             <div className="lg:col-span-7">
-              <div className="bg-[#faf9f5] p-2 sm:p-4 rounded-3xl border border-[#e2e8e3]">
-                <LeadForm sourceContext="contact_page" />
-              </div>
+              <LeadForm sourceContext="contact_page" />
             </div>
           </div>
         </div>

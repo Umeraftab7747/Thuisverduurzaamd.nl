@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Info, ShieldCheck, Flame } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 interface HouseZone {
   id: string;
@@ -11,7 +11,6 @@ interface HouseZone {
   lossNote: string;
   solution: string;
   serviceSlug: string;
-  subsidyTip: string;
 }
 
 const houseZones: HouseZone[] = [
@@ -21,8 +20,7 @@ const houseZones: HouseZone[] = [
     subTitle: "Stijgende warmte verlaat ongehinderd het huis",
     lossNote: "Omdat warme lucht opstijgt, kan via een slecht geïsoleerd dak aanzienlijk veel warmte verloren gaan.",
     solution: "Dakisolatie aan de binnenzijde van het dakbeschot of vlieringvloerisolatie.",
-    serviceSlug: "dakisolatie",
-    subsidyTip: "Komt in aanmerking voor ISDE bij minimale Rd-waarde van 3,5 m²K/W."
+    serviceSlug: "dakisolatie"
   },
   {
     id: "gevel",
@@ -30,8 +28,7 @@ const houseZones: HouseZone[] = [
     subTitle: "Koude straling en tocht via grote muuroppervlakken",
     lossNote: "Buitenmuren vormen het grootste oppervlak in contact met de koude buitenlucht.",
     solution: "Binnen- of buitengevelisolatie met hoogwaardige isolatiepanelen of voorzetwanden.",
-    serviceSlug: "gevelisolatie",
-    subsidyTip: "Zeer effectief bij renovaties en woningen zonder bruikbare spouw."
+    serviceSlug: "gevelisolatie"
   },
   {
     id: "spouw",
@@ -39,8 +36,7 @@ const houseZones: HouseZone[] = [
     subTitle: "Holle ruimte tussen binnen- en buitenblad",
     lossNote: "Woningen van vóór 1985 hebben vaak een niet-geïsoleerde spouw waarin lucht vrij circuleert en afkoelt.",
     solution: "Snel inblazen van HR++ isolatieparels of minerale wol via het voegwerk.",
-    serviceSlug: "spouwmuurisolatie",
-    subsidyTip: "Populairste ISDE-maatregel met korte terugverdientijd en minimale overlast."
+    serviceSlug: "spouwmuurisolatie"
   },
   {
     id: "glas",
@@ -48,8 +44,7 @@ const houseZones: HouseZone[] = [
     subTitle: "Koudeval en tocht rondom verouderde beglazing",
     lossNote: "Enkel glas of oud dubbel glas geleidt kou direct naar binnen en veroorzaakt vocht/condens.",
     solution: "Vervanging door HR++ glas of Triple (HR+++) isolatieglas.",
-    serviceSlug: "glasisolatie",
-    subsidyTip: "Vaste ISDE vergoeding per vierkante meter nieuw glas."
+    serviceSlug: "glasisolatie"
   },
   {
     id: "vloer",
@@ -57,8 +52,7 @@ const houseZones: HouseZone[] = [
     subTitle: "Optrekkende kou en tocht vanuit de kruipruimte",
     lossNote: "Koude vloeren zorgen voor een onaangenaam kil gevoel, zelfs als de thermostaat hoog staat.",
     solution: "Naadloze isolatie aan de onderkant van de vloer via de kruipruimte.",
-    serviceSlug: "vloerisolatie",
-    subsidyTip: "Direct merkbaar effect op warmtecomfort aan de voeten."
+    serviceSlug: "vloerisolatie"
   },
   {
     id: "kruipruimte",
@@ -66,8 +60,7 @@ const houseZones: HouseZone[] = [
     subTitle: "Vocht, condens en muffe geuren uit de grond",
     lossNote: "Grondvocht en lage temperaturen trekken omhoog en tasten leidingen en het leefklimaat aan.",
     solution: "Aanbrengen van isolatiechips of EPS parels op de bodem van de kruipruimte.",
-    serviceSlug: "bodemisolatie",
-    subsidyTip: "Dé uitkomst bij ontoegankelijke of vochtige kruipruimtes."
+    serviceSlug: "bodemisolatie"
   }
 ];
 
@@ -77,22 +70,44 @@ export const HouseSystemDiagram: React.FC = () => {
   const currentZone = houseZones.find((z) => z.id === activeZone) || houseZones[0];
 
   return (
-    <div className="bg-[#f3f6f3] rounded-3xl p-6 sm:p-10 border border-[#e2e8e3]">
-      <div className="max-w-3xl mb-8">
-        <h3 className="text-2xl sm:text-3xl font-bold text-[#0d2b1d] tracking-tight">
+    <div className="border-y border-[#d9dfda] py-10 sm:py-14">
+      <div className="grid gap-4 lg:grid-cols-12 lg:gap-10">
+        <h3 className="text-3xl font-bold leading-tight tracking-tight text-[#0d2b1d] sm:text-4xl lg:col-span-5">
           Waar verliest een woning warmte?
         </h3>
-        <p className="text-[#4a5c53] text-sm sm:text-base mt-2">
+        <p className="max-w-2xl text-base leading-relaxed text-[#4a5c53] sm:text-lg lg:col-span-7 lg:pt-1">
           Een woning functioneert als één thermisch geheel. Klik op de verschillende zones in het architecturale model om te zien waar warmte weglekt en welke oplossing het meeste verschil maakt.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div
+        role="group"
+        aria-label="Kies een onderdeel van de woning"
+        className="mt-8 flex flex-wrap gap-x-6 border-b border-[#d9dfda] sm:mt-10"
+      >
+        {houseZones.map((zone) => (
+          <button
+            key={zone.id}
+            type="button"
+            aria-pressed={activeZone === zone.id}
+            onClick={() => setActiveZone(zone.id)}
+            className={`-mb-px border-b-2 py-3 text-left text-sm transition-colors sm:text-[15px] ${
+              activeZone === zone.id
+                ? "border-[#1b633f] font-semibold text-[#0d2b1d]"
+                : "border-transparent font-medium text-[#66756d] hover:border-[#a8b5ad] hover:text-[#0d2b1d]"
+            }`}
+          >
+            {zone.name}
+          </button>
+        ))}
+      </div>
+
+      <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
         {/* Interactive Architectural House SVG Diagram */}
-        <div className="lg:col-span-6 bg-white p-6 sm:p-8 rounded-2xl border border-[#e2e8e3] flex flex-col items-center justify-center relative shadow-xs">
+        <figure className="flex flex-col items-center justify-center lg:col-span-7">
           <svg
             viewBox="0 0 500 420"
-            className="w-full max-w-[420px] h-auto select-none"
+            className="h-auto w-full max-w-[520px] select-none"
             aria-label="Interactieve architecturale doorsnede van een woning"
           >
             {/* Ground line */}
@@ -299,83 +314,50 @@ export const HouseSystemDiagram: React.FC = () => {
             </g>
           </svg>
 
-          <p className="text-xs text-[#4a5c53] mt-3 text-center">
-            Tip: Klik of tik op een onderdeel in de tekening om de details te bekijken.
+          <figcaption className="mt-2 border-l-2 border-[#1b633f] pl-3 text-sm text-[#66756d]">
+            Klik op een onderdeel van de woning om de uitleg te bekijken.
+          </figcaption>
+        </figure>
+
+        {/* Active zone explanation */}
+        <div
+          id="house-zone-details"
+          aria-live="polite"
+          className="lg:col-span-5 lg:border-l lg:border-[#d9dfda] lg:pl-10"
+        >
+          <h4 className="text-2xl font-bold tracking-tight text-[#0d2b1d] sm:text-3xl">
+            {currentZone.name}
+          </h4>
+          <p className="mt-3 text-base leading-relaxed text-[#66756d]">
+            {currentZone.subTitle}
           </p>
-        </div>
 
-        {/* Dynamic Zone Details Card */}
-        <div className="lg:col-span-6 flex flex-col justify-between">
-          <div className="space-y-4">
-            {/* Zone Selector Buttons */}
-            <div className="flex flex-wrap gap-2">
-              {houseZones.map((zone) => (
-                <button
-                  key={zone.id}
-                  type="button"
-                  onClick={() => setActiveZone(zone.id)}
-                  className={`text-xs font-semibold px-3 py-1.5 rounded-lg border transition-all ${
-                    activeZone === zone.id
-                      ? "bg-[#0d2b1d] text-white border-[#0d2b1d]"
-                      : "bg-white text-[#4a5c53] border-[#e2e8e3] hover:bg-[#faf9f5]"
-                  }`}
-                >
-                  {zone.name}
-                </button>
-              ))}
+          <dl className="mt-8 border-t border-[#d9dfda]">
+            <div className="grid gap-2 border-b border-[#d9dfda] py-5 sm:grid-cols-[7.5rem_1fr]">
+              <dt className="text-sm font-semibold text-[#0d2b1d]">Het probleem</dt>
+              <dd className="text-sm leading-relaxed text-[#4a5c53]">{currentZone.lossNote}</dd>
             </div>
-
-            {/* Active Zone Content */}
-            <div className="bg-white rounded-2xl p-6 border border-[#e2e8e3] shadow-xs">
-              <div className="flex items-center justify-between gap-2 border-b border-[#e2e8e3] pb-3 mb-4">
-                <h4 className="text-xl font-bold text-[#0d2b1d]">
-                  {currentZone.name}
-                </h4>
-                <span className="text-xs font-semibold text-[#1b633f] bg-[#f4fce3] px-2.5 py-1 rounded-md">
-                  Geadviseerde Maatregel
-                </span>
-              </div>
-
-              <div className="space-y-3.5 text-sm">
-                <div>
-                  <span className="font-semibold text-[#0d2b1d] block mb-0.5">
-                    Het probleem:
-                  </span>
-                  <p className="text-[#4a5c53]">{currentZone.lossNote}</p>
-                </div>
-
-                <div>
-                  <span className="font-semibold text-[#0d2b1d] block mb-0.5">
-                    De oplossing:
-                  </span>
-                  <p className="text-[#4a5c53]">{currentZone.solution}</p>
-                </div>
-
-                <div className="p-3 bg-[#faf9f5] rounded-xl border border-[#e2e8e3] flex items-start gap-2.5">
-                  <ShieldCheck className="w-4 h-4 text-[#1b633f] mt-0.5 shrink-0" />
-                  <span className="text-xs text-[#0d2b1d] leading-relaxed">
-                    <strong>Subsidie-inzicht:</strong> {currentZone.subsidyTip}
-                  </span>
-                </div>
-              </div>
-
-              <div className="mt-5 pt-4 border-t border-[#e2e8e3] flex items-center justify-between">
-                <Link
-                  href={`/${currentZone.serviceSlug}`}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1b633f] hover:text-[#0d2b1d] transition-colors group"
-                >
-                  <span>Lees meer over {currentZone.name.toLowerCase()}</span>
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                </Link>
-
-                <Link
-                  href="/#woningcheck"
-                  className="text-xs font-semibold text-[#4a5c53] hover:text-[#0d2b1d] underline"
-                >
-                  Direct woningcheck doen
-                </Link>
-              </div>
+            <div className="grid gap-2 border-b border-[#d9dfda] py-5 sm:grid-cols-[7.5rem_1fr]">
+              <dt className="text-sm font-semibold text-[#0d2b1d]">De oplossing</dt>
+              <dd className="text-sm leading-relaxed text-[#4a5c53]">{currentZone.solution}</dd>
             </div>
+          </dl>
+
+          <div className="mt-7 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <Link
+              href={`/${currentZone.serviceSlug}`}
+              className="group inline-flex items-center gap-2 text-sm font-semibold text-[#1b633f] underline decoration-[#a8b5ad] underline-offset-4 transition-colors hover:text-[#0d2b1d]"
+            >
+              <span>Bekijk {currentZone.name.toLowerCase()}</span>
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+
+            <Link
+              href="/#woningcheck"
+              className="text-sm font-medium text-[#4a5c53] underline decoration-[#c4cec7] underline-offset-4 transition-colors hover:text-[#0d2b1d]"
+            >
+              Doe de woningcheck
+            </Link>
           </div>
         </div>
       </div>
