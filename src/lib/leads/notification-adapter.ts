@@ -14,7 +14,7 @@ export class EmailNotificationAdapter implements NotificationAdapter {
   private targetEmail: string;
 
   constructor(targetEmail?: string) {
-    this.targetEmail = targetEmail || process.env.LEAD_NOTIFICATION_EMAIL || "info@thuisverduurzaamd.nl";
+    this.targetEmail = targetEmail || process.env.LEAD_NOTIFICATION_EMAIL || "Adviseur@thuisverduurzaamd.nl";
   }
 
   async sendLeadNotification(lead: NormalizedLead): Promise<NotificationResult> {

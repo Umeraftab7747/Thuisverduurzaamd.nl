@@ -26,7 +26,7 @@ export const siteConfig: SiteConfig = {
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "31612345678",
   whatsappDisplayNumber: "+31 6 12345678",
   defaultWhatsappMessage: "Hallo, ik wil graag weten welke mogelijkheden er zijn voor isolatie en subsidie voor mijn woning.",
-  email: process.env.LEAD_NOTIFICATION_EMAIL || "info@thuisverduurzaamd.nl",
+  email: process.env.LEAD_NOTIFICATION_EMAIL || "Adviseur@thuisverduurzaamd.nl",
   address: {
     street: "Amperestraat 11a",
     postalCode: "1817 DE",

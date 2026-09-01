@@ -12,12 +12,27 @@ interface LeadFormProps {
   sourceContext?: string;
 }
 
+function fieldClass(hasError: boolean) {
+  return `form-field${hasError ? " form-field-error" : ""}`;
+}
+
+function FieldError({ message }: { message?: string }) {
+  if (!message) return null;
+  return (
+    <p className="form-error" role="alert">
+      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+      <span>{message}</span>
+    </p>
+  );
+}
+
 export const LeadForm: React.FC<LeadFormProps> = ({
   defaultService,
   className = "",
   sourceContext = "homepage",
 }) => {
   const router = useRouter();
+  const [activeStep, setActiveStep] = useState<1 | 2>(1);
   const [formData, setFormData] = useState({
     wozRange: "",
     energyLabel: "",
@@ -28,26 +43,25 @@ export const LeadForm: React.FC<LeadFormProps> = ({
     phone: "",
     email: "",
     consent: false,
-    website_hp: "", // Honeypot
+    website_hp: "",
   });
 
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
 
-  const firstErrorRef = useRef<HTMLDivElement | null>(null);
+  const formTopRef = useRef<HTMLDivElement>(null);
 
-  // Focus the first invalid field when errors change
   useEffect(() => {
-    if (Object.keys(errors).length > 0 && firstErrorRef.current) {
-      firstErrorRef.current.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (Object.keys(errors).length > 0 || serverError) {
+      formTopRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
     }
-  }, [errors]);
+  }, [errors, serverError]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value, type } = e.target;
     const val = type === "checkbox" ? (e.target as HTMLInputElement).checked : value;
-    
+
     setFormData((prev) => ({
       ...prev,
       [name]: val,
@@ -66,7 +80,6 @@ export const LeadForm: React.FC<LeadFormProps> = ({
     e.preventDefault();
     setServerError(null);
 
-    // Client-side quick checks
     const newErrors: Record<string, string> = {};
     if (!formData.wozRange) newErrors.wozRange = "Selecteer de geschatte WOZ-waarde van uw woning.";
     if (!formData.energyLabel) newErrors.energyLabel = "Selecteer uw huidige energielabel.";
@@ -97,14 +110,11 @@ export const LeadForm: React.FC<LeadFormProps> = ({
         utmContent: utm.utm_content,
       };
 
-      const apiEndpoint =
-        process.env.NEXT_PUBLIC_LEAD_API_URL || "/api/leads.php";
+      const apiEndpoint = process.env.NEXT_PUBLIC_LEAD_API_URL || "/api/leads.php";
 
       const res = await fetch(apiEndpoint, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
 
@@ -127,12 +137,13 @@ export const LeadForm: React.FC<LeadFormProps> = ({
       }
 
       setServerError(
-        data?.error ||
-          "Er is een technische fout opgetreden bij het verwerken van uw aanvraag."
+        data?.error || "Er is een technische fout opgetreden bij het verwerken van uw aanvraag.",
       );
       setIsSubmitting(false);
     } catch {
-      setServerError("Er is een technische fout opgetreden. Probeer het opnieuw of neem contact op via WhatsApp.");
+      setServerError(
+        "Er is een technische fout opgetreden. Probeer het opnieuw of neem contact op via WhatsApp.",
+      );
       setIsSubmitting(false);
     }
   };
@@ -140,26 +151,52 @@ export const LeadForm: React.FC<LeadFormProps> = ({
   return (
     <div
       id="woningcheck"
-      className={`border-y border-muted bg-white py-6 sm:py-10 ${className}`}
+      ref={formTopRef}
+      className={`form-shell scroll-mt-24 px-4 py-6 sm:px-6 sm:py-8 lg:px-10 lg:py-10 ${className}`}
     >
-      <div className="mb-6 sm:mb-10 grid gap-3 border-b border-muted pb-5 sm:pb-7 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-10">
-        <h3 className="text-2xl sm:text-3xl font-bold leading-tight tracking-tight text-forest">
+      <div className="mb-5 space-y-2 border-b border-muted pb-5 sm:mb-8 sm:space-y-3 sm:pb-7 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-12 lg:space-y-0 xl:gap-16">
+        <h3 className="font-display text-[1.625rem] font-bold leading-tight tracking-tight text-forest sm:text-3xl xl:text-4xl">
           Doe de gratis woningcheck
         </h3>
-        <p className="max-w-2xl text-sm leading-relaxed text-muted-custom sm:text-base md:pt-1">
-          Laat uw gegevens achter. We bekijken welke isolatiemogelijkheden bij uw woning passen en nemen persoonlijk contact met u op.
+        <p className="font-sans text-base leading-relaxed text-muted-custom sm:text-base lg:pt-1 xl:max-w-3xl xl:text-lg">
+          Laat uw gegevens achter. We bekijken welke isolatiemogelijkheden bij uw woning passen en
+          nemen persoonlijk contact met u op.
         </p>
       </div>
 
+      <div className="mb-6 flex flex-wrap items-center gap-2 font-display text-sm font-semibold text-forest sm:mb-8 sm:gap-3">
+        <span
+          className={`inline-flex h-8 min-w-8 items-center justify-center rounded-full px-2 ${
+            activeStep === 1 ? "bg-canary text-carbon" : "border border-subtle bg-cream text-muted-custom"
+          }`}
+        >
+          1
+        </span>
+        <span className={activeStep === 1 ? "text-forest" : "text-muted-custom"}>Uw woning</span>
+        <span className="text-muted-alt" aria-hidden="true">
+          →
+        </span>
+        <span
+          className={`inline-flex h-8 min-w-8 items-center justify-center rounded-full px-2 ${
+            activeStep === 2 ? "bg-canary text-carbon" : "border border-subtle bg-cream text-muted-custom"
+          }`}
+        >
+          2
+        </span>
+        <span className={activeStep === 2 ? "text-forest" : "text-muted-custom"}>Uw gegevens</span>
+      </div>
+
       {serverError && (
-        <div className="mb-7 flex items-start gap-3 border-l-2 border-red-600 bg-red-50 px-4 py-3 text-sm text-red-800">
-          <AlertCircle className="w-5 h-5 text-red-600 mt-0.5 shrink-0" />
+        <div
+          className="mb-6 flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm leading-relaxed text-red-800 sm:mb-7"
+          role="alert"
+        >
+          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-600" aria-hidden="true" />
           <div>{serverError}</div>
         </div>
       )}
 
-      <form onSubmit={handleSubmit} noValidate className="space-y-6 sm:space-y-9">
-        {/* Honeypot hidden input */}
+      <form onSubmit={handleSubmit} noValidate className="space-y-8 sm:space-y-10">
         <div className="hidden" aria-hidden="true">
           <label htmlFor="website_hp">Laat dit veld leeg</label>
           <input
@@ -173,17 +210,11 @@ export const LeadForm: React.FC<LeadFormProps> = ({
           />
         </div>
 
-        {/* Group 1: Uw woning */}
-        <fieldset className="space-y-6">
-          <legend className="mb-6 w-full border-b border-muted pb-3 text-lg font-semibold text-forest">
-            Uw woning
-          </legend>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <fieldset className="form-section form-section-card" onFocus={() => setActiveStep(1)}>
+          <legend className="form-legend">Stap 1 · Uw woning</legend>
+          <div className="space-y-5 sm:grid sm:grid-cols-2 sm:gap-5 sm:space-y-0">
             <div>
-              <label
-                htmlFor="wozRange"
-                className="block text-sm font-semibold text-forest mb-1.5"
-              >
+              <label htmlFor="wozRange" className="form-label">
                 WOZ-waarde van uw woning <span className="text-red-500">*</span>
               </label>
               <select
@@ -191,11 +222,8 @@ export const LeadForm: React.FC<LeadFormProps> = ({
                 name="wozRange"
                 value={formData.wozRange}
                 onChange={handleChange}
-                className={`min-h-11 w-full rounded-none border-0 border-b bg-transparent px-0 py-2 text-sm text-ink transition-colors focus:ring-0 ${
-                  errors.wozRange
-                    ? "border-red-500"
-                    : "border-subtle focus:border-green-brand"
-                }`}
+                className={fieldClass(Boolean(errors.wozRange))}
+                autoComplete="off"
               >
                 <option value="">Selecteer een indicatie...</option>
                 <option value="Tot €300.000">Tot €300.000</option>
@@ -205,19 +233,11 @@ export const LeadForm: React.FC<LeadFormProps> = ({
                 <option value="Meer dan €595.000">Meer dan €595.000</option>
                 <option value="Weet ik niet">Weet ik niet</option>
               </select>
-              {errors.wozRange && (
-                <p className="mt-1.5 text-xs text-red-600 font-medium flex items-center gap-1">
-                  <AlertCircle className="w-3.5 h-3.5" />
-                  {errors.wozRange}
-                </p>
-              )}
+              <FieldError message={errors.wozRange} />
             </div>
 
             <div>
-              <label
-                htmlFor="energyLabel"
-                className="block text-sm font-semibold text-forest mb-1.5"
-              >
+              <label htmlFor="energyLabel" className="form-label">
                 Huidig energielabel <span className="text-red-500">*</span>
               </label>
               <select
@@ -225,11 +245,8 @@ export const LeadForm: React.FC<LeadFormProps> = ({
                 name="energyLabel"
                 value={formData.energyLabel}
                 onChange={handleChange}
-                className={`min-h-11 w-full rounded-none border-0 border-b bg-transparent px-0 py-2 text-sm text-ink transition-colors focus:ring-0 ${
-                  errors.energyLabel
-                    ? "border-red-500"
-                    : "border-subtle focus:border-green-brand"
-                }`}
+                className={fieldClass(Boolean(errors.energyLabel))}
+                autoComplete="off"
               >
                 <option value="">Selecteer energielabel...</option>
                 <option value="A">Energielabel A (of A+/A++/A+++)</option>
@@ -241,119 +258,90 @@ export const LeadForm: React.FC<LeadFormProps> = ({
                 <option value="G">Energielabel G</option>
                 <option value="Weet ik niet">Weet ik niet</option>
               </select>
-              {errors.energyLabel && (
-                <p className="mt-1.5 text-xs text-red-600 font-medium flex items-center gap-1">
-                  <AlertCircle className="w-3.5 h-3.5" />
-                  {errors.energyLabel}
-                </p>
-              )}
+              <FieldError message={errors.energyLabel} />
             </div>
           </div>
 
-        {/* Postcode, Huisnummer & Toevoeging */}
-        <div className="grid grid-cols-1 sm:grid-cols-12 gap-4">
-          <div className="sm:col-span-5">
-            <label htmlFor="postcode" className="block text-sm font-semibold text-forest mb-1.5">
-              Postcode <span className="text-red-500">*</span>
+          <div className="grid grid-cols-1 gap-4 min-[420px]:grid-cols-2 sm:grid-cols-12">
+            <div className="min-[420px]:col-span-1 sm:col-span-5">
+              <label htmlFor="postcode" className="form-label">
+                Postcode <span className="text-red-500">*</span>
+              </label>
+              <input
+                type="text"
+                id="postcode"
+                name="postcode"
+                placeholder="1234 AB"
+                value={formData.postcode}
+                onChange={handleChange}
+                maxLength={7}
+                autoComplete="postal-code"
+                inputMode="text"
+                className={`${fieldClass(Boolean(errors.postcode))} uppercase`}
+              />
+              <FieldError message={errors.postcode} />
+            </div>
+
+            <div className="min-[420px]:col-span-1 sm:col-span-4">
+              <label htmlFor="houseNumber" className="form-label">
+                Huisnr. <span className="text-red-500">*</span>
+              </label>
+              <input
+                type="text"
+                id="houseNumber"
+                name="houseNumber"
+                placeholder="12"
+                value={formData.houseNumber}
+                onChange={handleChange}
+                autoComplete="off"
+                inputMode="numeric"
+                className={fieldClass(Boolean(errors.houseNumber))}
+              />
+              <FieldError message={errors.houseNumber} />
+            </div>
+
+            <div className="min-[420px]:col-span-2 sm:col-span-3">
+              <label htmlFor="addition" className="form-label">
+                Toevoeging{" "}
+                <span className="font-normal text-muted-custom">(optioneel)</span>
+              </label>
+              <input
+                type="text"
+                id="addition"
+                name="addition"
+                placeholder="A / bis"
+                value={formData.addition}
+                onChange={handleChange}
+                autoComplete="off"
+                className="form-field"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label htmlFor="street" className="form-label">
+              Straatnaam <span className="text-red-500">*</span>
             </label>
             <input
               type="text"
-              id="postcode"
-              name="postcode"
-              placeholder="1234 AB"
-              value={formData.postcode}
+              id="street"
+              name="street"
+              placeholder="Kerkstraat"
+              value={formData.street}
               onChange={handleChange}
-              maxLength={7}
-              className={`min-h-11 w-full rounded-none border-0 border-b bg-transparent px-0 py-2 text-sm uppercase text-ink transition-colors placeholder:normal-case placeholder:text-[#8b9890] focus:ring-0 ${
-                errors.postcode
-                  ? "border-red-500"
-                  : "border-subtle focus:border-green-brand"
-              }`}
+              autoComplete="street-address"
+              className={fieldClass(Boolean(errors.street))}
             />
-            {errors.postcode && (
-              <p className="mt-1.5 text-xs text-red-600 font-medium flex items-center gap-1">
-                <AlertCircle className="w-3.5 h-3.5" />
-                {errors.postcode}
-              </p>
-            )}
+            <FieldError message={errors.street} />
           </div>
-
-          <div className="sm:col-span-4">
-            <label htmlFor="houseNumber" className="block text-sm font-semibold text-forest mb-1.5">
-              Huisnummer <span className="text-red-500">*</span>
-            </label>
-            <input
-              type="text"
-              id="houseNumber"
-              name="houseNumber"
-              placeholder="12"
-              value={formData.houseNumber}
-              onChange={handleChange}
-              className={`min-h-11 w-full rounded-none border-0 border-b bg-transparent px-0 py-2 text-sm text-ink transition-colors placeholder:text-[#8b9890] focus:ring-0 ${
-                errors.houseNumber
-                  ? "border-red-500"
-                  : "border-subtle focus:border-green-brand"
-              }`}
-            />
-            {errors.houseNumber && (
-              <p className="mt-1.5 text-xs text-red-600 font-medium flex items-center gap-1">
-                <AlertCircle className="w-3.5 h-3.5" />
-                {errors.houseNumber}
-              </p>
-            )}
-          </div>
-
-          <div className="sm:col-span-3">
-            <label htmlFor="addition" className="block text-sm font-semibold text-forest mb-1.5">
-              Toevoeging <span className="text-xs font-normal text-muted-custom">(optioneel)</span>
-            </label>
-            <input
-              type="text"
-              id="addition"
-              name="addition"
-              placeholder="A / bis"
-              value={formData.addition}
-              onChange={handleChange}
-              className="min-h-11 w-full rounded-none border-0 border-b border-subtle bg-transparent px-0 py-2 text-sm text-ink transition-colors placeholder:text-[#8b9890] focus:border-green-brand focus:ring-0"
-            />
-          </div>
-        </div>
-
-        {/* Straatnaam */}
-        <div>
-          <label htmlFor="street" className="block text-sm font-semibold text-forest mb-1.5">
-            Straatnaam <span className="text-red-500">*</span>
-          </label>
-          <input
-            type="text"
-            id="street"
-            name="street"
-            placeholder="Kerkstraat"
-            value={formData.street}
-            onChange={handleChange}
-            className={`min-h-11 w-full rounded-none border-0 border-b bg-transparent px-0 py-2 text-sm text-ink transition-colors placeholder:text-[#8b9890] focus:ring-0 ${
-              errors.street
-                ? "border-red-500"
-                : "border-subtle focus:border-green-brand"
-            }`}
-          />
-          {errors.street && (
-            <p className="mt-1.5 text-xs text-red-600 font-medium flex items-center gap-1">
-              <AlertCircle className="w-3.5 h-3.5" />
-              {errors.street}
-            </p>
-          )}
-        </div>
         </fieldset>
 
-        {/* Group 2: Uw gegevens */}
-        <fieldset>
-          <legend className="mb-6 w-full border-b border-muted pb-3 text-lg font-semibold text-forest">
-            Uw gegevens
-          </legend>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <fieldset className="form-section form-section-card" onFocus={() => setActiveStep(2)}>
+          <legend className="form-legend">Stap 2 · Uw gegevens</legend>
+
+          <div className="space-y-5 sm:grid sm:grid-cols-2 sm:gap-5 sm:space-y-0">
             <div>
-              <label htmlFor="phone" className="block text-sm font-semibold text-forest mb-1.5">
+              <label htmlFor="phone" className="form-label">
                 Telefoonnummer <span className="text-red-500">*</span>
               </label>
               <input
@@ -363,22 +351,15 @@ export const LeadForm: React.FC<LeadFormProps> = ({
                 placeholder="06 12345678"
                 value={formData.phone}
                 onChange={handleChange}
-                className={`min-h-11 w-full rounded-none border-0 border-b bg-transparent px-0 py-2 text-sm text-ink transition-colors placeholder:text-[#8b9890] focus:ring-0 ${
-                  errors.phone
-                    ? "border-red-500"
-                    : "border-subtle focus:border-green-brand"
-                }`}
+                autoComplete="tel"
+                inputMode="tel"
+                className={fieldClass(Boolean(errors.phone))}
               />
-              {errors.phone && (
-                <p className="mt-1.5 text-xs text-red-600 font-medium flex items-center gap-1">
-                  <AlertCircle className="w-3.5 h-3.5" />
-                  {errors.phone}
-                </p>
-              )}
+              <FieldError message={errors.phone} />
             </div>
 
             <div>
-              <label htmlFor="email" className="block text-sm font-semibold text-forest mb-1.5">
+              <label htmlFor="email" className="form-label">
                 E-mailadres <span className="text-red-500">*</span>
               </label>
               <input
@@ -388,62 +369,49 @@ export const LeadForm: React.FC<LeadFormProps> = ({
                 placeholder="uw.naam@voorbeeld.nl"
                 value={formData.email}
                 onChange={handleChange}
-                className={`min-h-11 w-full rounded-none border-0 border-b bg-transparent px-0 py-2 text-sm text-ink transition-colors placeholder:text-[#8b9890] focus:ring-0 ${
-                  errors.email
-                    ? "border-red-500"
-                    : "border-subtle focus:border-green-brand"
-                }`}
+                autoComplete="email"
+                inputMode="email"
+                className={fieldClass(Boolean(errors.email))}
               />
-              {errors.email && (
-                <p className="mt-1.5 text-xs text-red-600 font-medium flex items-center gap-1">
-                  <AlertCircle className="w-3.5 h-3.5" />
-                  {errors.email}
-                </p>
-              )}
+              <FieldError message={errors.email} />
             </div>
           </div>
         </fieldset>
 
-        {/* Privacy Consent Checkbox */}
-        <div className="border-t border-muted pt-6">
-          <label className="flex items-start gap-3 cursor-pointer select-none">
+        <div className="rounded-xl border border-green-brand/20 bg-white px-4 py-4 sm:px-5 sm:py-5">
+          <label className="flex cursor-pointer items-start gap-3 select-none">
             <input
               type="checkbox"
               name="consent"
               checked={formData.consent}
               onChange={handleChange}
-              className="mt-0.5 h-4 w-4 rounded-none border-[#8b9890] text-green-brand focus:ring-lime-accent"
+              className="mt-1 h-5 w-5 shrink-0 rounded border-muted text-green-brand focus:ring-canary"
             />
-            <span className="text-xs text-muted-custom leading-relaxed">
+            <span className="text-sm leading-relaxed text-ink sm:text-base">
               Ik ga akkoord met het{" "}
               <a
                 href="/privacybeleid"
                 target="_blank"
-                className="text-green-brand underline hover:text-forest"
+                rel="noopener noreferrer"
+                className="font-semibold text-green-brand underline hover:text-forest"
               >
                 privacybeleid
               </a>{" "}
               en geef toestemming om contact met mij op te nemen over mijn aanvraag.
             </span>
           </label>
-          {errors.consent && (
-            <p className="mt-1.5 text-xs text-red-600 font-medium flex items-center gap-1">
-              <AlertCircle className="w-3.5 h-3.5" />
-              {errors.consent}
-            </p>
-          )}
+          <FieldError message={errors.consent} />
         </div>
 
-        {/* Submit Button & Reassurance */}
-        <div className="flex flex-col items-start gap-3 pt-1 sm:flex-row sm:items-center sm:gap-5">
+        <div className="space-y-3 border-t border-muted pt-2 sm:flex sm:items-center sm:gap-5 sm:space-y-0 sm:pt-1">
           <button
             type="submit"
             disabled={isSubmitting}
-            className="inline-flex w-full min-w-[240px] items-center justify-center bg-green-brand px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-forest-light active:bg-forest disabled:cursor-not-allowed disabled:opacity-75 sm:w-auto"
+            className="btn-primary btn-primary-lg font-display disabled:cursor-not-allowed disabled:opacity-75"
           >
             {isSubmitting ? (
               <>
-                <Loader2 className="w-5 h-5 animate-spin" />
+                <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
                 <span>Gegevens verwerken...</span>
               </>
             ) : (
@@ -451,7 +419,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({
             )}
           </button>
 
-          <p className="max-w-sm text-xs leading-relaxed text-muted-custom">
+          <p className="text-center text-sm leading-relaxed text-muted-custom sm:max-w-sm sm:text-left sm:text-xs">
             Vrijblijvend. We nemen persoonlijk contact met u op.
           </p>
         </div>

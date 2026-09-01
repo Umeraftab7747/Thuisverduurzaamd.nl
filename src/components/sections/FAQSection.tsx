@@ -14,7 +14,7 @@ export const FAQSection: React.FC = () => {
   return (
     <section className="section-py bg-white border-t border-subtle">
       <div className="container-custom">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-10 xl:gap-14">
           {/* Header left */}
           <div className="lg:col-span-4">
             <div className="sticky top-28">

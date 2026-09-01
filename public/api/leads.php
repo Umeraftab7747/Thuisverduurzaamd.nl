@@ -59,7 +59,7 @@ if (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
 }
 
 $leadId = 'lead_' . time() . '_' . bin2hex(random_bytes(3));
-$targetEmail = getenv('LEAD_NOTIFICATION_EMAIL') ?: 'info@thuisverduurzaamd.nl';
+$targetEmail = getenv('LEAD_NOTIFICATION_EMAIL') ?: 'Adviseur@thuisverduurzaamd.nl';
 
 $postcode = strtoupper(preg_replace('/\s+/', ' ', trim($data['postcode'])));
 $addition = !empty($data['addition']) ? ' ' . trim($data['addition']) : '';

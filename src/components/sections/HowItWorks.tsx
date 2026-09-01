@@ -34,7 +34,7 @@ export const HowItWorks: React.FC = () => {
           </p>
         </div>
 
-        <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+        <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 xl:gap-10">
           {steps.map((s) => (
             <li key={s.num}>
               <span className="text-label tabular-nums">{s.num}</span>

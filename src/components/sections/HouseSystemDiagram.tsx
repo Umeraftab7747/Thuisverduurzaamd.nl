@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { brandColors } from "@/config/brand";
 
 interface HouseZone {
   id: string;
@@ -84,11 +85,11 @@ const houseZones: HouseZone[] = [
 ];
 
 function zoneFill(activeZone: string, zoneId: string, defaultFill: string) {
-  return activeZone === zoneId ? "#EAF960" : defaultFill;
+  return activeZone === zoneId ? brandColors.canaryYellow : defaultFill;
 }
 
 function zoneStroke(activeZone: string, zoneId: string) {
-  return activeZone === zoneId ? "#0A713C" : "#64748b";
+  return activeZone === zoneId ? brandColors.turfGreen : brandColors.mutedAlt;
 }
 
 function zoneStrokeWidth(activeZone: string, zoneId: string, active = 3, inactive = 1.5) {
@@ -97,16 +98,35 @@ function zoneStrokeWidth(activeZone: string, zoneId: string, active = 3, inactiv
 
 export const HouseSystemDiagram: React.FC = () => {
   const [activeZone, setActiveZone] = useState<string>("dak");
+  const detailsRef = useRef<HTMLDivElement>(null);
+
+  const selectZone = useCallback((zoneId: string) => {
+    setActiveZone(zoneId);
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (!window.matchMedia("(max-width: 1023px)").matches) return;
+    detailsRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }, [activeZone]);
+
+  const handleZonePointer = useCallback(
+    (zoneId: string) => (event: React.PointerEvent) => {
+      event.preventDefault();
+      selectZone(zoneId);
+    },
+    [selectZone],
+  );
 
   const currentZone = houseZones.find((z) => z.id === activeZone) || houseZones[0];
 
   return (
     <div className="border-y border-muted py-6 sm:py-10 md:py-14">
-      <div className="grid gap-4 lg:grid-cols-12 lg:gap-10">
-        <h3 className="text-3xl font-bold leading-tight tracking-tight text-forest sm:text-4xl lg:col-span-5">
+      <div className="grid gap-3 sm:gap-4 lg:grid-cols-12 lg:gap-10 xl:gap-12">
+        <h3 className="font-display text-2xl font-bold leading-tight tracking-tight text-forest sm:text-3xl md:text-4xl lg:col-span-5">
           Waar verliest een woning warmte?
         </h3>
-        <p className="max-w-2xl text-base leading-relaxed text-muted-custom sm:text-lg lg:col-span-7 lg:pt-1">
+        <p className="text-sm leading-relaxed text-muted-custom sm:text-base md:text-lg lg:col-span-7 lg:pt-1 xl:max-w-3xl">
           Een woning functioneert als één thermisch geheel. Klik op de verschillende zones in het
           architecturale model om te zien waar warmte weglekt en welke oplossing het meeste verschil
           maakt.
@@ -114,20 +134,22 @@ export const HouseSystemDiagram: React.FC = () => {
       </div>
 
       <div
-        role="group"
+        role="tablist"
         aria-label="Kies een onderdeel van de woning"
-        className="mt-6 grid grid-cols-2 gap-x-3 gap-y-1 border-b border-muted sm:mt-10 sm:grid-cols-3 lg:grid-cols-4"
+        className="mt-5 grid grid-cols-2 gap-x-2 gap-y-0 border-b border-muted sm:mt-8 sm:flex sm:flex-wrap sm:gap-x-6 lg:mt-10 lg:gap-x-8"
       >
         {houseZones.map((zone) => (
           <button
             key={zone.id}
             type="button"
-            aria-pressed={activeZone === zone.id}
-            onClick={() => setActiveZone(zone.id)}
-            className={`-mb-px border-b-2 py-3 text-left text-sm transition-colors sm:text-[15px] ${
+            role="tab"
+            aria-selected={activeZone === zone.id}
+            aria-controls="house-zone-details"
+            onClick={() => selectZone(zone.id)}
+            className={`-mb-px shrink-0 border-b-2 py-2.5 text-left text-xs transition-colors sm:py-3 sm:text-sm md:text-[15px] ${
               activeZone === zone.id
                 ? "border-green-brand font-semibold text-forest"
-                : "border-transparent font-medium text-muted-alt hover:border-[#a8b5ad] hover:text-forest"
+                : "border-transparent font-medium text-muted-alt hover:border-subtle hover:text-forest"
             }`}
           >
             {zone.name}
@@ -135,252 +157,289 @@ export const HouseSystemDiagram: React.FC = () => {
         ))}
       </div>
 
-      <div className="mt-6 grid grid-cols-1 gap-6 sm:mt-10 sm:gap-10 lg:grid-cols-12 lg:gap-14">
-        <figure className="flex flex-col items-center justify-center lg:col-span-7">
+      <div className="mt-6 grid grid-cols-1 items-start gap-6 sm:mt-10 sm:gap-10 lg:grid-cols-12 lg:gap-14 xl:gap-16 2xl:gap-20">
+        <figure className="mx-auto flex w-full max-w-[min(100%,360px)] flex-col sm:max-w-[min(100%,480px)] lg:col-span-7 lg:mx-0 lg:max-w-none">
           <svg
             viewBox="0 0 500 420"
-            className="h-auto w-full max-w-[300px] select-none sm:max-w-[420px] lg:max-w-[520px]"
+            className="h-auto w-full touch-manipulation"
             aria-label="Interactieve architecturale doorsnede van een woning"
           >
-            <line
-              x1="20"
-              y1="360"
-              x2="480"
-              y2="360"
-              stroke="#cbd5e1"
-              strokeWidth="2"
-              strokeDasharray="6 4"
-            />
-            <text x="30" y="380" fill="#94a3b8" fontSize="12" fontWeight="500">
-              Maaiveld / Grondniveau
-            </text>
+            {/* Background — never intercept clicks */}
+            <g pointerEvents="none">
+              <line
+                x1="20"
+                y1="360"
+                x2="480"
+                y2="360"
+                stroke={brandColors.diagramGroundLine}
+                strokeWidth="2"
+                strokeDasharray="6 4"
+              />
+              <text x="30" y="380" fill={brandColors.mutedAlt} fontSize="12" fontWeight="500">
+                Maaiveld / Grondniveau
+              </text>
 
-            {/* DAK ZONE */}
-            <g
+              <rect
+                x="90"
+                y="170"
+                width="320"
+                height="180"
+              fill={brandColors.brightSnow}
+              stroke={brandColors.mutedAlt}
+                strokeWidth="1.5"
+              />
+              <line x1="90" y1="260" x2="410" y2="260" stroke={brandColors.diagramInteriorLine} strokeWidth="2" />
+              <line x1="250" y1="40" x2="250" y2="170" stroke={brandColors.mutedAlt} strokeDasharray="3 3" />
+            </g>
+
+            {/* DAK */}
+            <polygon
               role="button"
               tabIndex={0}
               aria-label="Dakisolatie"
-              onClick={() => setActiveZone("dak")}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") setActiveZone("dak");
-              }}
+              aria-pressed={activeZone === "dak"}
+              points="250,40 430,170 70,170"
+                fill={zoneFill(activeZone, "dak", brandColors.surface)}
+              fillOpacity={activeZone === "dak" ? 0.35 : 0.5}
+              stroke={zoneStroke(activeZone, "dak")}
+              strokeWidth={zoneStrokeWidth(activeZone, "dak")}
               className="cursor-pointer"
-            >
-              <polygon
-                points="250,40 430,170 70,170"
-                fill={zoneFill(activeZone, "dak", "#e2e8e3")}
-                fillOpacity={activeZone === "dak" ? "0.35" : "0.5"}
-                stroke={zoneStroke(activeZone, "dak")}
-                strokeWidth={zoneStrokeWidth(activeZone, "dak")}
-              />
-              <line x1="250" y1="40" x2="250" y2="170" stroke="#94a3b8" strokeDasharray="3 3" />
+              style={{ pointerEvents: "all" }}
+              onPointerUp={handleZonePointer("dak")}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  selectZone("dak");
+                }
+              }}
+            />
+
+            {/* Vlieringvloer — enlarged hit area for Edge / large screens */}
+            <rect
+              role="button"
+              tabIndex={0}
+              aria-label="Zolder/vlieringvloer"
+              aria-pressed={activeZone === "vlieringvloer"}
+              x="120"
+              y="155"
+              width="260"
+              height="28"
+              fill={zoneFill(activeZone, "vlieringvloer", brandColors.diagramInteriorLine)}
+              fillOpacity={activeZone === "vlieringvloer" ? 0.65 : 0.35}
+              stroke={zoneStroke(activeZone, "vlieringvloer")}
+              strokeWidth={zoneStrokeWidth(activeZone, "vlieringvloer", 2.5, 1)}
+              rx="2"
+              className="cursor-pointer"
+              style={{ pointerEvents: "all" }}
+              onPointerUp={handleZonePointer("vlieringvloer")}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  selectZone("vlieringvloer");
+                }
+              }}
+            />
+
+            {/* SPOUWMUUR */}
+            <rect
+              role="button"
+              tabIndex={0}
+              aria-label="Spouwmuur links"
+              aria-pressed={activeZone === "spouw"}
+              x="88"
+              y="168"
+              width="40"
+              height="184"
+              fill={zoneFill(activeZone, "spouw", brandColors.diagramZoneSpouw)}
+              fillOpacity={activeZone === "spouw" ? 0.4 : 0.7}
+              stroke={zoneStroke(activeZone, "spouw")}
+              strokeWidth={zoneStrokeWidth(activeZone, "spouw", 2.5, 1)}
+              className="cursor-pointer"
+              style={{ pointerEvents: "all" }}
+              onPointerUp={handleZonePointer("spouw")}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  selectZone("spouw");
+                }
+              }}
+            />
+            <rect
+              role="button"
+              tabIndex={-1}
+              aria-hidden="true"
+              x="372"
+              y="168"
+              width="40"
+              height="184"
+              fill={zoneFill(activeZone, "spouw", brandColors.diagramZoneSpouw)}
+              fillOpacity={activeZone === "spouw" ? 0.4 : 0.7}
+              stroke={zoneStroke(activeZone, "spouw")}
+              strokeWidth={zoneStrokeWidth(activeZone, "spouw", 2.5, 1)}
+              className="cursor-pointer"
+              style={{ pointerEvents: "all" }}
+              onPointerUp={handleZonePointer("spouw")}
+            />
+
+            {/* GEVEL */}
+            <rect
+              role="button"
+              tabIndex={0}
+              aria-label="Gevel en buitenmuren links"
+              aria-pressed={activeZone === "gevel"}
+              x="122"
+              y="168"
+              width="42"
+              height="184"
+              fill={zoneFill(activeZone, "gevel", brandColors.diagramZoneGevel)}
+              fillOpacity={activeZone === "gevel" ? 0.45 : 0.25}
+              stroke={zoneStroke(activeZone, "gevel")}
+              strokeWidth={zoneStrokeWidth(activeZone, "gevel", 2.5, 1)}
+              className="cursor-pointer"
+              style={{ pointerEvents: "all" }}
+              onPointerUp={handleZonePointer("gevel")}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  selectZone("gevel");
+                }
+              }}
+            />
+            <rect
+              role="button"
+              tabIndex={-1}
+              aria-hidden="true"
+              x="336"
+              y="168"
+              width="42"
+              height="184"
+              fill={zoneFill(activeZone, "gevel", brandColors.diagramZoneGevel)}
+              fillOpacity={activeZone === "gevel" ? 0.45 : 0.25}
+              stroke={zoneStroke(activeZone, "gevel")}
+              strokeWidth={zoneStrokeWidth(activeZone, "gevel", 2.5, 1)}
+              className="cursor-pointer"
+              style={{ pointerEvents: "all" }}
+              onPointerUp={handleZonePointer("gevel")}
+            />
+
+            {/* GLAS — one hit rect per window */}
+            <rect
+              role="button"
+              tabIndex={0}
+              aria-label="Ramen en kozijnen"
+              aria-pressed={activeZone === "glas"}
+              x="158"
+              y="188"
+              width="54"
+              height="54"
+              rx="3"
+              fill={zoneFill(activeZone, "glas", brandColors.diagramZoneGlass)}
+              fillOpacity={activeZone === "glas" ? 0.5 : 0.4}
+              stroke={activeZone === "glas" ? brandColors.turfGreen : brandColors.diagramGlassAccent}
+              strokeWidth={zoneStrokeWidth(activeZone, "glas", 2.5, 1.5)}
+              className="cursor-pointer"
+              style={{ pointerEvents: "all" }}
+              onPointerUp={handleZonePointer("glas")}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  selectZone("glas");
+                }
+              }}
+            />
+            <rect
+              role="button"
+              tabIndex={-1}
+              aria-hidden="true"
+              x="288"
+              y="188"
+              width="54"
+              height="54"
+              rx="3"
+              fill={zoneFill(activeZone, "glas", brandColors.diagramZoneGlass)}
+              fillOpacity={activeZone === "glas" ? 0.5 : 0.4}
+              stroke={activeZone === "glas" ? brandColors.turfGreen : brandColors.diagramGlassAccent}
+              strokeWidth={zoneStrokeWidth(activeZone, "glas", 2.5, 1.5)}
+              className="cursor-pointer"
+              style={{ pointerEvents: "all" }}
+              onPointerUp={handleZonePointer("glas")}
+            />
+            <rect
+              role="button"
+              tabIndex={-1}
+              aria-hidden="true"
+              x="158"
+              y="278"
+              width="74"
+              height="59"
+              rx="3"
+              fill={zoneFill(activeZone, "glas", brandColors.diagramZoneGlass)}
+              fillOpacity={activeZone === "glas" ? 0.5 : 0.4}
+              stroke={activeZone === "glas" ? brandColors.turfGreen : brandColors.diagramGlassAccent}
+              strokeWidth={zoneStrokeWidth(activeZone, "glas", 2.5, 1.5)}
+              className="cursor-pointer"
+              style={{ pointerEvents: "all" }}
+              onPointerUp={handleZonePointer("glas")}
+            />
+
+            {/* Decorative window lines + labels — no pointer events */}
+            <g pointerEvents="none">
+              <line x1="185" y1="190" x2="185" y2="240" stroke={brandColors.diagramGlassAccent} strokeWidth="1" />
+              <line x1="160" y1="215" x2="210" y2="215" stroke={brandColors.diagramGlassAccent} strokeWidth="1" />
+              <line x1="315" y1="190" x2="315" y2="240" stroke={brandColors.diagramGlassAccent} strokeWidth="1" />
+              <line x1="290" y1="215" x2="340" y2="215" stroke={brandColors.diagramGlassAccent} strokeWidth="1" />
+              <line x1="195" y1="280" x2="195" y2="335" stroke={brandColors.diagramGlassAccent} strokeWidth="1" />
+              <line x1="160" y1="305" x2="230" y2="305" stroke={brandColors.diagramGlassAccent} strokeWidth="1" />
+              <rect x="290" y="275" width="45" height="75" fill={brandColors.diagramInteriorLine} stroke={brandColors.diagramLabelSlate} strokeWidth="1.5" />
+              <circle cx="298" cy="315" r="2" fill={brandColors.evergreen} />
+
               <text
                 x="250"
                 y="115"
                 textAnchor="middle"
-                fill={activeZone === "dak" ? "#0C3321" : "#475569"}
+                fill={activeZone === "dak" ? brandColors.evergreen : brandColors.carbonBlack}
                 fontSize="13"
                 fontWeight="700"
               >
                 Dakisolatie
               </text>
-            </g>
-
-            {/* MAIN HOUSE BODY OUTLINE */}
-            <rect
-              x="90"
-              y="170"
-              width="320"
-              height="180"
-              fill="#F9F9F7"
-              stroke="#64748b"
-              strokeWidth="1.5"
-            />
-
-            <line x1="90" y1="260" x2="410" y2="260" stroke="#e2e8e3" strokeWidth="2" />
-
-            {/* Vlieringvloer / zoldervloer */}
-            <g
-              role="button"
-              tabIndex={0}
-              aria-label="Zolder/vlieringvloer"
-              onClick={() => setActiveZone("vlieringvloer")}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") setActiveZone("vlieringvloer");
-              }}
-              className="cursor-pointer"
-            >
-              <rect
-                x="125"
-                y="163"
-                width="250"
-                height="14"
-                fill={zoneFill(activeZone, "vlieringvloer", "#e2e8e3")}
-                fillOpacity={activeZone === "vlieringvloer" ? "0.65" : "0.35"}
-                stroke={zoneStroke(activeZone, "vlieringvloer")}
-                strokeWidth={zoneStrokeWidth(activeZone, "vlieringvloer", 2.5, 1)}
-              />
               <text
                 x="250"
                 y="174"
                 textAnchor="middle"
-                fill={activeZone === "vlieringvloer" ? "#0C3321" : "#64748b"}
+                fill={activeZone === "vlieringvloer" ? brandColors.evergreen : brandColors.diagramLabelMuted}
                 fontSize="10"
                 fontWeight="700"
               >
                 Vlieringvloer
               </text>
-            </g>
-
-            {/* SPOUWMUUR */}
-            <g
-              role="button"
-              tabIndex={0}
-              aria-label="Spouwmuur"
-              onClick={() => setActiveZone("spouw")}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") setActiveZone("spouw");
-              }}
-              className="cursor-pointer"
-            >
-              <rect
-                x="90"
-                y="170"
-                width="35"
-                height="180"
-                fill={zoneFill(activeZone, "spouw", "#f1f5f9")}
-                fillOpacity={activeZone === "spouw" ? "0.4" : "0.7"}
-                stroke={zoneStroke(activeZone, "spouw")}
-                strokeWidth={zoneStrokeWidth(activeZone, "spouw", 2.5, 1)}
-              />
-              <rect
-                x="375"
-                y="170"
-                width="35"
-                height="180"
-                fill={zoneFill(activeZone, "spouw", "#f1f5f9")}
-                fillOpacity={activeZone === "spouw" ? "0.4" : "0.7"}
-                stroke={zoneStroke(activeZone, "spouw")}
-                strokeWidth={zoneStrokeWidth(activeZone, "spouw", 2.5, 1)}
-              />
               <text
                 x="107"
                 y="270"
                 textAnchor="middle"
                 transform="rotate(-90 107 270)"
-                fill={activeZone === "spouw" ? "#0C3321" : "#64748b"}
+                fill={activeZone === "spouw" ? brandColors.evergreen : brandColors.diagramLabelMuted}
                 fontSize="11"
                 fontWeight="600"
               >
                 Spouwmuur
               </text>
-            </g>
-
-            {/* GEVEL */}
-            <g
-              role="button"
-              tabIndex={0}
-              aria-label="Gevel en buitenmuren"
-              onClick={() => setActiveZone("gevel")}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") setActiveZone("gevel");
-              }}
-              className="cursor-pointer"
-            >
-              <rect
-                x="125"
-                y="170"
-                width="35"
-                height="180"
-                fill={zoneFill(activeZone, "gevel", "#f8fafc")}
-                fillOpacity={activeZone === "gevel" ? "0.45" : "0.25"}
-                stroke={zoneStroke(activeZone, "gevel")}
-                strokeWidth={zoneStrokeWidth(activeZone, "gevel", 2.5, 1)}
-              />
-              <rect
-                x="340"
-                y="170"
-                width="35"
-                height="180"
-                fill={zoneFill(activeZone, "gevel", "#f8fafc")}
-                fillOpacity={activeZone === "gevel" ? "0.45" : "0.25"}
-                stroke={zoneStroke(activeZone, "gevel")}
-                strokeWidth={zoneStrokeWidth(activeZone, "gevel", 2.5, 1)}
-              />
               <text
                 x="142"
                 y="230"
                 textAnchor="middle"
                 transform="rotate(-90 142 230)"
-                fill={activeZone === "gevel" ? "#0C3321" : "#64748b"}
+                fill={activeZone === "gevel" ? brandColors.evergreen : brandColors.diagramLabelMuted}
                 fontSize="10"
                 fontWeight="600"
               >
                 Gevel
               </text>
-            </g>
-
-            {/* GLAS & RAMEN */}
-            <g
-              role="button"
-              tabIndex={0}
-              aria-label="Ramen en kozijnen"
-              onClick={() => setActiveZone("glas")}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") setActiveZone("glas");
-              }}
-              className="cursor-pointer"
-            >
-              <rect
-                x="160"
-                y="190"
-                width="50"
-                height="50"
-                rx="3"
-                fill={zoneFill(activeZone, "glas", "#bae6fd")}
-                fillOpacity={activeZone === "glas" ? "0.5" : "0.4"}
-                stroke={activeZone === "glas" ? "#0A713C" : "#0284c7"}
-                strokeWidth={zoneStrokeWidth(activeZone, "glas", 2.5, 1.5)}
-              />
-              <line x1="185" y1="190" x2="185" y2="240" stroke="#0284c7" strokeWidth="1" />
-              <line x1="160" y1="215" x2="210" y2="215" stroke="#0284c7" strokeWidth="1" />
-
-              <rect
-                x="290"
-                y="190"
-                width="50"
-                height="50"
-                rx="3"
-                fill={zoneFill(activeZone, "glas", "#bae6fd")}
-                fillOpacity={activeZone === "glas" ? "0.5" : "0.4"}
-                stroke={activeZone === "glas" ? "#0A713C" : "#0284c7"}
-                strokeWidth={zoneStrokeWidth(activeZone, "glas", 2.5, 1.5)}
-              />
-              <line x1="315" y1="190" x2="315" y2="240" stroke="#0284c7" strokeWidth="1" />
-              <line x1="290" y1="215" x2="340" y2="215" stroke="#0284c7" strokeWidth="1" />
-
-              <rect
-                x="160"
-                y="280"
-                width="70"
-                height="55"
-                rx="3"
-                fill={zoneFill(activeZone, "glas", "#bae6fd")}
-                fillOpacity={activeZone === "glas" ? "0.5" : "0.4"}
-                stroke={activeZone === "glas" ? "#0A713C" : "#0284c7"}
-                strokeWidth={zoneStrokeWidth(activeZone, "glas", 2.5, 1.5)}
-              />
-              <line x1="195" y1="280" x2="195" y2="335" stroke="#0284c7" strokeWidth="1" />
-              <line x1="160" y1="305" x2="230" y2="305" stroke="#0284c7" strokeWidth="1" />
-
-              <rect x="290" y="275" width="45" height="75" fill="#e2e8e3" stroke="#475569" strokeWidth="1.5" />
-              <circle cx="298" cy="315" r="2" fill="#0C3321" />
-
               <text
                 x="200"
                 y="250"
                 textAnchor="middle"
-                fill={activeZone === "glas" ? "#0C3321" : "#475569"}
+                fill={activeZone === "glas" ? brandColors.evergreen : brandColors.diagramLabelSlate}
                 fontSize="12"
                 fontWeight="700"
               >
@@ -388,85 +447,94 @@ export const HouseSystemDiagram: React.FC = () => {
               </text>
             </g>
 
-            {/* VLOER ZONE */}
-            <g
+            {/* VLOER */}
+            <rect
               role="button"
               tabIndex={0}
               aria-label="Vloer begane grond"
-              onClick={() => setActiveZone("vloer")}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") setActiveZone("vloer");
-              }}
+              aria-pressed={activeZone === "vloer"}
+              x="88"
+              y="342"
+              width="324"
+              height="22"
+              fill={zoneFill(activeZone, "vloer", brandColors.diagramZoneFloor)}
+              fillOpacity={activeZone === "vloer" ? 0.6 : 0.7}
+              stroke={zoneStroke(activeZone, "vloer")}
+              strokeWidth={zoneStrokeWidth(activeZone, "vloer", 2.5, 1)}
               className="cursor-pointer"
-            >
-              <rect
-                x="90"
-                y="345"
-                width="320"
-                height="15"
-                fill={zoneFill(activeZone, "vloer", "#cbd5e1")}
-                fillOpacity={activeZone === "vloer" ? "0.6" : "0.7"}
-                stroke={zoneStroke(activeZone, "vloer")}
-                strokeWidth={zoneStrokeWidth(activeZone, "vloer", 2.5, 1)}
-              />
-              <text
-                x="250"
-                y="357"
-                textAnchor="middle"
-                fill={activeZone === "vloer" ? "#0C3321" : "#334155"}
-                fontSize="11"
-                fontWeight="700"
-              >
-                Vloer (Begane Grond)
-              </text>
-            </g>
+              style={{ pointerEvents: "all" }}
+              onPointerUp={handleZonePointer("vloer")}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  selectZone("vloer");
+                }
+              }}
+            />
 
-            {/* KRUIPRUIMTE / BODEM ZONE */}
-            <g
+            {/* KRUIPRUIMTE */}
+            <rect
               role="button"
               tabIndex={0}
               aria-label="Bodem en kruipruimte"
-              onClick={() => setActiveZone("kruipruimte")}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") setActiveZone("kruipruimte");
-              }}
+              aria-pressed={activeZone === "kruipruimte"}
+              x="108"
+              y="358"
+              width="284"
+              height="50"
+              fill={zoneFill(activeZone, "kruipruimte", brandColors.diagramZoneSpouw)}
+              fillOpacity={activeZone === "kruipruimte" ? 0.35 : 0.4}
+              stroke={zoneStroke(activeZone, "kruipruimte")}
+              strokeWidth={zoneStrokeWidth(activeZone, "kruipruimte", 2, 1)}
+              strokeDasharray="4 2"
               className="cursor-pointer"
+              style={{ pointerEvents: "all" }}
+              onPointerUp={handleZonePointer("kruipruimte")}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  selectZone("kruipruimte");
+                }
+              }}
+            />
+
+            <text
+              pointerEvents="none"
+              x="250"
+              y="357"
+              textAnchor="middle"
+              fill={activeZone === "vloer" ? brandColors.evergreen : brandColors.diagramLabelDark}
+              fontSize="11"
+              fontWeight="700"
             >
-              <rect
-                x="110"
-                y="360"
-                width="280"
-                height="45"
-                fill={zoneFill(activeZone, "kruipruimte", "#f1f5f9")}
-                fillOpacity={activeZone === "kruipruimte" ? "0.35" : "0.4"}
-                stroke={zoneStroke(activeZone, "kruipruimte")}
-                strokeWidth={zoneStrokeWidth(activeZone, "kruipruimte", 2, 1)}
-                strokeDasharray="4 2"
-              />
-              <text
-                x="250"
-                y="388"
-                textAnchor="middle"
-                fill={activeZone === "kruipruimte" ? "#0C3321" : "#64748b"}
-                fontSize="12"
-                fontWeight="600"
-              >
-                Kruipruimte & Bodem
-              </text>
-            </g>
+              Vloer (Begane Grond)
+            </text>
+            <text
+              pointerEvents="none"
+              x="250"
+              y="388"
+              textAnchor="middle"
+              fill={activeZone === "kruipruimte" ? brandColors.evergreen : brandColors.diagramLabelMuted}
+              fontSize="12"
+              fontWeight="600"
+            >
+              Kruipruimte & Bodem
+            </text>
           </svg>
 
-          <figcaption className="mt-2 border-l-2 border-green-brand pl-3 text-sm text-muted-alt">
+          <figcaption className="mt-3 text-sm text-muted-alt">
             Klik op een onderdeel van de woning om de uitleg te bekijken.
           </figcaption>
         </figure>
 
         <div
+          ref={detailsRef}
           id="house-zone-details"
+          role="tabpanel"
           aria-live="polite"
-          className="lg:col-span-5 lg:border-l lg:border-muted lg:pl-10"
+          className="w-full scroll-mt-24 lg:col-span-5 lg:border-l lg:border-muted lg:pl-10 xl:pl-12 2xl:pl-14"
         >
-          <h4 className="text-2xl font-bold tracking-tight text-forest sm:text-3xl">
+          <h4 className="font-display text-xl font-bold tracking-tight text-forest sm:text-2xl md:text-3xl">
             {currentZone.name}
           </h4>
           <p className="mt-3 text-base leading-relaxed text-muted-alt">{currentZone.subTitle}</p>
@@ -482,14 +550,14 @@ export const HouseSystemDiagram: React.FC = () => {
             </div>
           </dl>
 
-          <div className="mt-7 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <Link href={`/${currentZone.serviceSlug}`} className="text-link">
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <Link href={`/${currentZone.serviceSlug}`} className="text-link order-2 sm:order-1">
               Bekijk {currentZone.name.toLowerCase()}
             </Link>
 
             <Link
               href="/#woningcheck"
-              className="text-sm font-medium text-muted-custom underline decoration-[var(--color-link-decoration)] underline-offset-4 transition-colors hover:text-forest"
+              className="btn-primary order-1 w-full font-display sm:order-2 sm:w-auto"
             >
               Doe de woningcheck
             </Link>

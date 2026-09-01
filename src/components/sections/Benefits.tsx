@@ -28,7 +28,7 @@ export const Benefits: React.FC = () => {
           <p className="text-muted-custom text-base mt-2">Wat merkt u ervan in huis?</p>
         </div>
 
-        <dl className="grid grid-cols-2 md:grid-cols-2 gap-x-6 gap-y-6 md:gap-x-12 md:gap-y-8 border-t border-subtle pt-8">
+        <dl className="grid grid-cols-1 gap-6 border-t border-subtle pt-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-8 lg:gap-y-10 xl:gap-x-12">
           {benefits.map((item) => (
             <div key={item.title}>
               <dt className="text-lg sm:text-xl font-semibold text-forest">{item.title}</dt>

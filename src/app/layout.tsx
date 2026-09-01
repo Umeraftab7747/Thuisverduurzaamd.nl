@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/ui/FloatingWhatsApp";
+import { GoogleTagManagerBody, gtmHeadScript } from "@/components/analytics/GoogleTagManager";
 import { siteConfig } from "@/config/site";
 
 const poppins = Poppins({
@@ -86,12 +87,14 @@ export default function RootLayout({
   return (
     <html lang="nl-NL" className={`${poppins.variable} ${inter.variable}`}>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: gtmHeadScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-screen flex flex-col antialiased">
+      <body className="min-h-screen flex flex-col bg-cream font-sans text-ink antialiased">
+        <GoogleTagManagerBody />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />

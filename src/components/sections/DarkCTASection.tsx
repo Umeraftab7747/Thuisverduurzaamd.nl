@@ -29,9 +29,9 @@ export const DarkCTASection: React.FC = () => {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackWhatsAppClick({ ctaLocation: "cta_section" })}
-              className="inline-flex items-center justify-center gap-2 bg-forest-light hover:bg-forest text-white font-semibold text-[15px] px-6 py-3.5 rounded-md border border-forest-dark transition-colors"
+              className="btn-on-dark font-display"
             >
-              <MessageSquare className="w-5 h-5 text-lime-accent" aria-hidden="true" />
+              <MessageSquare className="h-5 w-5 text-canary" aria-hidden="true" />
               WhatsApp ons
             </a>
           </div>

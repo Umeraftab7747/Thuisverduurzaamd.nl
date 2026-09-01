@@ -21,15 +21,15 @@ export const TrustStrip: React.FC = () => {
   ];
 
   return (
-    <section className="bg-surface-card border-y border-subtle py-4 sm:py-6" aria-label="Waarom Thuis Verduurzaamd">
+    <section className="bg-surface-card py-6 sm:py-8" aria-label="Waarom Thuis Verduurzaamd">
       <div className="container-custom">
-        <ul className="grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-3 md:gap-6">
+        <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4 lg:gap-8">
           {trustItems.map((item) => (
-            <li key={item.title} className="border-l-2 border-green-brand pl-3">
-              <p className="font-semibold text-forest text-sm sm:text-[15px] leading-snug">
+            <li key={item.title}>
+              <p className="text-sm font-semibold leading-snug text-forest sm:text-[15px]">
                 {item.title}
               </p>
-              <p className="text-xs text-muted-custom mt-0.5 leading-relaxed">
+              <p className="mt-1 text-xs leading-relaxed text-muted-custom sm:text-sm">
                 {item.sub}
               </p>
             </li>

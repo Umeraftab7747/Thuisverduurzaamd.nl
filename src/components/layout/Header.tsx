@@ -51,20 +51,20 @@ export const Header: React.FC = () => {
         <Logo />
 
         {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-8" aria-label="Hoofdnavigatie">
+        <nav className="hidden lg:flex items-center gap-8 xl:gap-10" aria-label="Hoofdnavigatie">
           {navLinks.map((link) => {
             const isActive = pathname === link.href;
             return (
               <Link
                 key={link.label}
                 href={link.href}
-                className={`text-[15px] font-medium transition-colors hover:text-green-brand relative py-1 ${
-                  isActive ? "text-green-brand font-semibold" : "text-ink"
+                className={`text-[15px] font-medium transition-colors hover:text-turf-green relative py-1 font-sans ${
+                  isActive ? "text-turf-green font-semibold" : "text-carbon"
                 }`}
               >
                 {link.label}
                 {isActive && (
-                  <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-lime-accent rounded-full" />
+                  <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-canary rounded-full" />
                 )}
               </Link>
             );
@@ -73,10 +73,7 @@ export const Header: React.FC = () => {
 
         {/* Desktop Action Area */}
         <div className="hidden lg:flex items-center gap-4">
-          <Link
-            href="/#woningcheck"
-            className="inline-flex items-center justify-center bg-forest hover:bg-forest-light text-white text-[14px] font-semibold px-4 py-2.5 rounded-md transition-colors"
-          >
+          <Link href="/#woningcheck" className="btn-primary font-display">
             Doe de woningcheck
           </Link>
         </div>
@@ -86,7 +83,7 @@ export const Header: React.FC = () => {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2.5 text-forest hover:bg-black/5 rounded-lg focus:outline-none focus:ring-2 focus:ring-lime-accent"
+            className="p-2.5 text-forest hover:bg-black/5 rounded-lg focus:outline-none focus:ring-2 focus:ring-canary"
             aria-expanded={mobileMenuOpen}
             aria-label={mobileMenuOpen ? "Menu sluiten" : "Menu openen"}
           >
@@ -112,22 +109,19 @@ export const Header: React.FC = () => {
               ))}
             </nav>
 
-            <div className="pt-4 border-t border-subtle flex flex-col gap-3">
-              <Link
-                href="/#woningcheck"
-                className="w-full text-center py-3 px-4 bg-surface hover:bg-surface text-forest font-semibold rounded-lg text-sm transition-colors"
-              >
+            <div className="flex flex-col gap-3 pt-4 border-t border-subtle">
+              <Link href="/#woningcheck" className="btn-primary btn-primary-lg font-display">
                 Doe de gratis woningcheck
               </Link>
-              
+
               <a
                 href={getWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackWhatsAppClick({ ctaLocation: "header" })}
-                className="w-full flex items-center justify-center gap-2 bg-forest hover:bg-forest-light text-white py-3 px-4 rounded-lg font-semibold text-sm transition-colors shadow-xs"
+                className="btn-secondary w-full font-display"
               >
-                <MessageSquare className="w-4 h-4 text-lime-accent" />
+                <MessageSquare className="h-5 w-5 text-whatsapp" aria-hidden="true" />
                 <span>Start via WhatsApp</span>
               </a>
             </div>

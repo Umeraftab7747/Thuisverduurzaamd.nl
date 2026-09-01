@@ -20,7 +20,7 @@ export default function ContactPage() {
       <section className="pt-28 sm:pt-36 pb-14 bg-cream border-b border-subtle">
         <div className="container-custom">
           <div className="max-w-3xl">
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-forest leading-tight mb-4">
+            <h1 className="font-display text-3xl font-bold leading-tight tracking-tight text-forest sm:text-4xl lg:text-5xl mb-4">
               Neem contact op
             </h1>
 
@@ -32,38 +32,35 @@ export default function ContactPage() {
       </section>
 
       {/* Contact Content Grid */}
-      <section className="section-py bg-white">
+      <section className="section-py bg-cream max-md:py-10">
         <div className="container-custom">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12 xl:gap-16 2xl:gap-20">
             {/* Left: Contact Options */}
             <div className="lg:col-span-5 space-y-8">
               {/* Option 1: WhatsApp Primary */}
-              <div className="bg-lime-subtle rounded-2xl p-7 border border-[#d9f99d] space-y-4">
+              <div className="space-y-4 rounded-2xl border border-subtle bg-lime-subtle p-5 sm:p-7">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-forest text-lime-accent flex items-center justify-center">
-                    <MessageSquare className="w-5 h-5" />
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-green-brand text-canary">
+                    <MessageSquare className="h-5 w-5" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-forest text-lg">
-                      Direct via WhatsApp
-                    </h3>
-                    <p className="text-xs text-green-brand">
-                      De snelste manier om een vraag te stellen
-                    </p>
+                    <h3 className="font-display text-lg font-bold text-forest">Direct via WhatsApp</h3>
+                    <p className="text-xs text-turf-green">De snelste manier om een vraag te stellen</p>
                   </div>
                 </div>
 
-                <p className="text-sm text-forest/85 leading-relaxed">
-                  Heeft u een korte vraag of wilt u snel overleggen over uw woning? Stuur ons gerust een WhatsApp-bericht.
+                <p className="font-sans text-sm leading-relaxed text-carbon">
+                  Heeft u een korte vraag of wilt u snel overleggen over uw woning? Stuur ons gerust
+                  een WhatsApp-bericht.
                 </p>
 
                 <a
                   href={getWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 w-full bg-forest hover:bg-forest-light text-white font-semibold text-sm py-3 px-4 rounded-xl transition-all shadow-xs"
+                  className="btn-primary w-full font-display"
                 >
-                  <MessageSquare className="w-4 h-4 text-lime-accent" />
+                  <MessageSquare className="h-4 w-4" aria-hidden="true" />
                   <span>Open WhatsApp</span>
                 </a>
               </div>

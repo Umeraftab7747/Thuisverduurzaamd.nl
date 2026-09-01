@@ -39,8 +39,8 @@ export default function HomePage() {
       <Benefits />
 
       {/* 8. Conversion Section: #woningcheck Form */}
-      <section className="section-py bg-white">
-        <div className="container-custom max-w-5xl">
+      <section className="section-py bg-cream max-md:py-10">
+        <div className="container-custom">
           <LeadForm sourceContext="homepage" />
         </div>
       </section>

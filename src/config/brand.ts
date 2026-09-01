@@ -29,6 +29,18 @@ export const brandColors = {
 
   /** External / semantic only */
   whatsapp: "#25D366",
+
+  /** House diagram illustration tints (derived — not logo colors) */
+  diagramGroundLine: "#CBD5E1",
+  diagramInteriorLine: "#E2E8E3",
+  diagramZoneSpouw: "#F1F5F9",
+  diagramZoneGevel: "#F8FAFC",
+  diagramZoneGlass: "#BAE6FD",
+  diagramGlassAccent: "#0284C7",
+  diagramZoneFloor: "#CBD5E1",
+  diagramLabelMuted: "#64748B",
+  diagramLabelSlate: "#475569",
+  diagramLabelDark: "#334155",
 } as const;
 
 /** Client typography — Poppins (headings) + Inter (body) */

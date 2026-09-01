@@ -11,15 +11,15 @@ export const Hero: React.FC = () => {
   return (
     <section className="pt-24 sm:pt-32 pb-10 sm:pb-14 lg:pb-20 bg-cream border-b border-subtle">
       <div className="container-custom">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          <div className="lg:col-span-6 space-y-5 sm:space-y-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-16 2xl:gap-20 items-center">
+          <div className="lg:col-span-6 space-y-5 sm:space-y-6 xl:space-y-7">
             <div className="space-y-3">
               <h1 className="text-display text-forest">
                 Slimmer wonen.{" "}
                 <span className="text-green-brand">Beter leven.</span>
               </h1>
 
-              <p className="text-base sm:text-body-lg text-muted-custom max-w-xl">
+              <p className="text-base sm:text-body-lg text-muted-custom max-w-xl xl:max-w-2xl">
                 Wij isoleren uw woning en begeleiden u bij de subsidieaanvraag. Van eerste woningcheck tot gecertificeerde uitvoering.
               </p>
             </div>
@@ -36,7 +36,7 @@ export const Hero: React.FC = () => {
                 onClick={() => trackWhatsAppClick({ ctaLocation: "hero" })}
                 className="btn-secondary"
               >
-                <MessageSquare className="w-5 h-5 text-[#25D366]" aria-hidden="true" />
+                <MessageSquare className="w-5 h-5 text-whatsapp" aria-hidden="true" />
                 WhatsApp ons
               </a>
             </div>
@@ -50,7 +50,7 @@ export const Hero: React.FC = () => {
                 fill
                 priority
                 className="object-cover"
-                sizes="(max-width: 1024px) 100vw, 50vw"
+                sizes="(max-width: 1024px) 100vw, (max-width: 1536px) 50vw, 720px"
               />
               <figcaption className="sr-only">
                 Nederlandse woning — van isolatie tot subsidiebegeleiding

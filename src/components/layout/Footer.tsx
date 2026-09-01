@@ -43,7 +43,7 @@ export const Footer: React.FC = () => {
         </section>
 
         {/* Main Footer Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-14 border-b border-forest-dark">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 pb-14 border-b border-forest-dark xl:gap-12 2xl:gap-16">
           {/* Brand & Purpose Col */}
           <div className="lg:col-span-4 flex flex-col justify-between">
             <div>
@@ -58,7 +58,7 @@ export const Footer: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackWhatsAppClick({ ctaLocation: "footer" })}
-                className="inline-flex items-center gap-2.5 bg-lime-accent hover:bg-lime-bright text-carbon font-semibold text-sm px-4 py-2.5 rounded-lg transition-colors font-display"
+                className="inline-flex items-center gap-2.5 rounded-lg bg-canary px-4 py-2.5 font-display text-sm font-semibold text-carbon transition-colors hover:bg-lime-bright"
               >
                 <MessageSquare className="w-4 h-4 text-forest" />
                 <span>Stel een vraag via WhatsApp</span>

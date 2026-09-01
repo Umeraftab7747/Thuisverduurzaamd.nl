@@ -6,15 +6,15 @@ export const ProblemSolutionSection: React.FC = () => {
   return (
     <section className="section-py bg-surface-card">
       <div className="container-custom">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-10 lg:gap-12 items-start">
-          <div className="hidden md:block lg:col-span-5">
+        <div className="grid grid-cols-1 items-start gap-6 md:gap-10 lg:grid-cols-12 lg:gap-12 xl:gap-16">
+          <div className="hidden md:block lg:col-span-5 xl:col-span-6">
             <figure className="relative overflow-hidden border border-subtle aspect-[4/3]">
               <Image
                 src="/herosection/2.png"
                 alt="Woningisolatie inspectie en vakmanschap"
                 fill
                 className="object-cover"
-                sizes="(max-width: 1024px) 100vw, 42vw"
+                sizes="(max-width: 1024px) 100vw, (max-width: 1536px) 42vw, 640px"
               />
               <figcaption className="absolute bottom-0 left-0 right-0 bg-forest/90 px-5 py-4 text-sm text-mint/90 leading-relaxed">
                 Exacte berekening van isolatiewaardes, spouwdiktes en subsidiemogelijkheden — geen schattingen op afstand.
@@ -22,7 +22,7 @@ export const ProblemSolutionSection: React.FC = () => {
             </figure>
           </div>
 
-          <div className="lg:col-span-6 md:col-span-12 lg:col-start-7 space-y-5">
+          <div className="space-y-5 md:col-span-12 lg:col-span-7 xl:col-span-6">
             <div>
               <p className="text-label mb-2">Alles geregeld</p>
               <h2 className="text-heading text-forest">

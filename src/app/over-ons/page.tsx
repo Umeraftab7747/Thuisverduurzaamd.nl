@@ -81,9 +81,9 @@ export default function AboutPage() {
             Wij geloven in transparantie, nuchterheid en duidelijke afspraken. Geen vage verkooppraatjes of onrealistische besparingsclaims, maar realistisch advies dat past bij uw woning en budget.
           </p>
 
-          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 border-t border-subtle pt-6">
+          <ul className="grid grid-cols-1 gap-2 border-t border-subtle pt-6 sm:grid-cols-2 sm:gap-3">
             {promises.map((item) => (
-              <li key={item} className="text-sm text-forest pl-4 border-l-2 border-green-brand">
+              <li key={item} className="text-sm text-forest">
                 {item}
               </li>
             ))}

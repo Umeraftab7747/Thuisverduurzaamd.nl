@@ -80,21 +80,18 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
             </p>
 
             <div className="flex flex-wrap items-center gap-4">
-              <a
-                href="#woningcheck"
-                className="inline-flex items-center gap-2 bg-green-brand hover:bg-forest-light text-white font-semibold text-sm px-6 py-3.5 rounded-xl transition-all shadow-xs"
-              >
+              <a href="#woningcheck" className="btn-primary font-display">
                 <span>Vraag vrijblijvende offerte aan</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="h-4 w-4" />
               </a>
 
               <a
                 href={getWhatsAppUrl(`Hallo, ik heb een vraag over ${service.title.toLowerCase()} voor mijn woning.`)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-white hover:bg-surface text-forest font-semibold text-sm px-6 py-3.5 rounded-xl border border-subtle transition-all"
+                className="btn-secondary font-display"
               >
-                <MessageSquare className="w-4 h-4 text-lime-accent" />
+                <MessageSquare className="h-4 w-4 text-whatsapp" />
                 <span>Vraag via WhatsApp</span>
               </a>
             </div>
@@ -105,7 +102,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
       {/* Content Details Grid */}
       <section className="section-py bg-white">
         <div className="container-custom">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 xl:gap-16 2xl:gap-20">
             {/* Left Content Column */}
             <div className="lg:col-span-7 space-y-10">
               {/* Extended content sections (e.g. zolder/vlieringvloer) */}
@@ -230,7 +227,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
 
             {/* Right: Embedded Modular Lead Form */}
             <div className="lg:col-span-5">
-              <div className="sticky top-28">
+              <div className="lg:sticky lg:top-28">
                 <LeadForm
                   defaultService={service.title}
                   sourceContext={`service_${service.slug}`}

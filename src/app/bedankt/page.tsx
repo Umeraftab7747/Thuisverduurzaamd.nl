@@ -23,7 +23,7 @@ export default function ThankYouPage() {
             <CheckCircle2 className="w-9 h-9" />
           </div>
 
-          <h1 className="text-3xl sm:text-4xl font-bold text-forest tracking-tight mb-4">
+          <h1 className="font-display mb-4 text-3xl font-bold tracking-tight text-forest sm:text-4xl">
             Bedankt voor uw aanvraag
           </h1>
 
@@ -43,9 +43,9 @@ export default function ThankYouPage() {
               href={getWhatsAppUrl("Hallo, ik heb zojuist de woningcheck ingevuld en wil graag direct aanvullende vragen stellen.")}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 w-full bg-forest hover:bg-forest-light text-white font-semibold text-sm py-3 px-4 rounded-xl transition-all shadow-xs"
+              className="btn-primary btn-primary-lg w-full font-display"
             >
-              <MessageSquare className="w-4 h-4 text-lime-accent" />
+              <MessageSquare className="h-4 w-4 text-canary" />
               <span>Stuur ons een WhatsApp-bericht</span>
             </a>
           </div>

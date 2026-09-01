@@ -2,6 +2,7 @@ import React from "react";
 import { Metadata } from "next";
 import Link from "next/link";
 import { ShieldCheck, ArrowLeft } from "lucide-react";
+import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Privacybeleid & Cookies | Thuis Verduurzaamd",
@@ -87,7 +88,7 @@ export default function PrivacyPage() {
                 5. Uw rechten
               </h2>
               <p>
-                U heeft te allen tijde het recht om uw persoonsgegevens in te zien, te corrigeren of te laten verwijderen. Neem hiervoor gerust contact met ons op via info@thuisverduurzaamd.nl.
+                U heeft te allen tijde het recht om uw persoonsgegevens in te zien, te corrigeren of te laten verwijderen. Neem hiervoor gerust contact met ons op via {siteConfig.email}.
               </p>
             </section>
           </div>
