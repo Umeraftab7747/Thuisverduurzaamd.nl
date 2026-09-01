@@ -4,51 +4,40 @@ export const Benefits: React.FC = () => {
   const benefits = [
     {
       title: "Meer comfort",
-      description: "Minder tocht en koude oppervlakken."
+      description: "Minder tocht en koude oppervlakken.",
     },
     {
       title: "Minder warmteverlies",
-      description: "Uw woning houdt warmte beter vast."
+      description: "Uw woning houdt warmte beter vast.",
     },
     {
       title: "Minder uitzoekwerk",
-      description: "Eén duidelijk aanspreekpunt."
+      description: "Eén duidelijk aanspreekpunt.",
     },
     {
       title: "Subsidiebegeleiding",
-      description: "Hulp bij het aanvraagproces."
-    }
+      description: "Hulp bij het aanvraagproces.",
+    },
   ];
 
   return (
-    <section className="section-py bg-[#faf9f5]">
+    <section className="section-py-tight bg-cream">
       <div className="container-custom">
-        {/* Header */}
-        <div className="max-w-2xl mb-14">
-          <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-bold text-[#0d2b1d] tracking-tight leading-tight">
-            Praktisch resultaat
-          </h2>
-          <p className="mt-3 text-base text-[#4a5c53] sm:text-lg">
-            Wat merkt u ervan in huis?
-          </p>
+        <div className="max-w-2xl mb-8">
+          <h2 className="text-heading text-forest">Praktisch resultaat</h2>
+          <p className="text-muted-custom text-base mt-2">Wat merkt u ervan in huis?</p>
         </div>
 
-        {/* 2x2 Editorial Layout separated by clean structural lines */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-12 border-t border-[#e2e8e3] pt-12">
+        <dl className="grid grid-cols-2 md:grid-cols-2 gap-x-6 gap-y-6 md:gap-x-12 md:gap-y-8 border-t border-subtle pt-8">
           {benefits.map((item) => (
-            <div
-              key={item.title}
-              className="space-y-2 p-6 rounded-2xl transition-all duration-300 hover:bg-white hover:shadow-sm hover:-translate-y-1 group"
-            >
-              <h3 className="text-2xl sm:text-3xl font-bold text-[#0d2b1d] tracking-tight group-hover:text-[#1b633f] transition-colors duration-200">
-                {item.title}
-              </h3>
-              <p className="text-base sm:text-lg text-[#4a5c53] leading-relaxed">
+            <div key={item.title}>
+              <dt className="text-lg sm:text-xl font-semibold text-forest">{item.title}</dt>
+              <dd className="text-sm sm:text-base text-muted-custom mt-1 leading-relaxed">
                 {item.description}
-              </p>
+              </dd>
             </div>
           ))}
-        </div>
+        </dl>
       </div>
     </section>
   );

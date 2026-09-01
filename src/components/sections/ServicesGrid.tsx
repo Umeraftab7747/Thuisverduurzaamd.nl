@@ -1,50 +1,64 @@
 import React from "react";
 import Link from "next/link";
 import { servicesData } from "@/config/site";
-import { ArrowRight } from "lucide-react";
+
+function ServiceCard({
+  title,
+  shortDescription,
+  slug,
+}: {
+  title: string;
+  shortDescription: string;
+  slug: string;
+}) {
+  return (
+    <article className="flex h-full flex-col rounded-2xl border border-subtle bg-white p-6 sm:p-7">
+      <h3 className="text-lg font-semibold text-forest sm:text-xl">{title}</h3>
+      <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-custom">{shortDescription}</p>
+      <Link href={`/${slug}`} className="text-link mt-5">
+        Bekijk de mogelijkheden
+      </Link>
+    </article>
+  );
+}
 
 export const ServicesGrid: React.FC = () => {
+  const firstRow = servicesData.slice(0, 4);
+  const secondRow = servicesData.slice(4);
+
   return (
-    <section id="isolatie-diensten" className="section-py bg-[#faf9f5]">
+    <section id="isolatie-diensten" className="section-py bg-cream">
       <div className="container-custom">
-        {/* Section Header */}
-        <div className="max-w-2xl mb-12 lg:mb-16">
-          <h2 className="text-3xl sm:text-4xl font-bold text-[#0d2b1d] tracking-tight">
-            Waar kunnen we uw woning verbeteren?
-          </h2>
-          <p className="text-[#4a5c53] text-base sm:text-lg mt-3">
-            Van vloer tot dak bekijken we welke isolatiemaatregelen passen bij uw woning, gewenste wooncomfort en de actuele mogelijkheden voor subsidie.
+        <div className="mb-8 max-w-2xl md:mb-10">
+          <h2 className="text-heading text-forest">Waar kunnen we uw woning verbeteren?</h2>
+          <p className="text-muted-custom mt-3 text-base sm:text-body-lg">
+            Van vloer tot dak bekijken we welke isolatiemaatregelen passen bij uw woning, gewenste
+            wooncomfort en de actuele mogelijkheden voor subsidie.
           </p>
         </div>
 
-        {/* 6 Restrained Service Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-          {servicesData.map((service) => (
-            <div
-              key={service.id}
-              className="bg-white rounded-2xl border border-[#e2e8e3] p-7 flex flex-col justify-between hover:border-[#1b633f] transition-all duration-200 shadow-xs hover:shadow-sm group"
-            >
-              <div>
-                <h3 className="text-xl font-bold text-[#0d2b1d] group-hover:text-[#1b633f] transition-colors mb-2.5">
-                  {service.title}
-                </h3>
+        <div className="space-y-6">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+            {firstRow.map((service) => (
+              <ServiceCard
+                key={service.id}
+                title={service.title}
+                shortDescription={service.shortDescription}
+                slug={service.slug}
+              />
+            ))}
+          </div>
 
-                <p className="text-sm text-[#4a5c53] leading-relaxed mb-6">
-                  {service.shortDescription}
-                </p>
-              </div>
-
-              <div className="pt-4 border-t border-[#f3f6f3] flex items-center justify-between">
-                <Link
-                  href={`/${service.slug}`}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1b633f] group-hover:text-[#0d2b1d] transition-colors"
-                >
-                  <span>Bekijk de mogelijkheden</span>
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                </Link>
-              </div>
-            </div>
-          ))}
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:mx-auto lg:max-w-[75%] lg:grid-cols-3 lg:gap-6">
+            {secondRow.map((service) => (
+              <ServiceCard
+                key={service.id}
+                title={service.title}
+                shortDescription={service.shortDescription}
+                slug={service.slug}
+              />
+            ))}
+          </div>
         </div>
       </div>
     </section>

@@ -53,7 +53,7 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
     "description": article.excerpt,
     "publisher": {
       "@type": "Organization",
-      "name": "Thuisverduurzaamd",
+      "name": "Thuis Verduurzaamd",
       "url": "https://thuisverduurzaamd.nl"
     }
   };
@@ -65,18 +65,18 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
       />
 
-      <section className="pt-28 sm:pt-36 pb-14 bg-[#faf9f5] border-b border-[#e2e8e3]">
+      <section className="pt-28 sm:pt-36 pb-14 bg-cream border-b border-subtle">
         <div className="container-custom max-w-4xl">
           <Link
             href="/advies-nieuws"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#1b633f] hover:text-[#0d2b1d] mb-6 transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-green-brand hover:text-forest mb-6 transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Terug naar overzicht Advies & Nieuws</span>
           </Link>
 
-          <div className="flex items-center gap-3 text-xs text-[#4a5c53] mb-4">
-            <span className="font-semibold px-2.5 py-1 rounded-md bg-white border border-[#e2e8e3] text-[#1b633f]">
+          <div className="flex items-center gap-3 text-xs text-muted-custom mb-4">
+            <span className="font-semibold px-2.5 py-1 rounded-md bg-white border border-subtle text-green-brand">
               {article.category}
             </span>
             <span className="flex items-center gap-1">
@@ -89,11 +89,11 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
             </span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#0d2b1d] leading-tight mb-4">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-forest leading-tight mb-4">
             {article.title}
           </h1>
 
-          <p className="text-lg sm:text-xl text-[#4a5c53] leading-relaxed font-medium">
+          <p className="text-lg sm:text-xl text-muted-custom leading-relaxed font-medium">
             {article.excerpt}
           </p>
         </div>
@@ -102,17 +102,17 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
       {/* Article Body Content */}
       <section className="section-py bg-white">
         <div className="container-custom max-w-4xl">
-          <div className="prose max-w-none text-[#0c1a13] space-y-6 text-base sm:text-lg leading-relaxed">
+          <div className="prose max-w-none text-ink space-y-6 text-base sm:text-lg leading-relaxed">
             {article.content.map((paragraph, idx) => (
               <p key={idx}>{paragraph}</p>
             ))}
           </div>
 
-          <div className="mt-16 pt-12 border-t border-[#e2e8e3]">
-            <h3 className="text-2xl font-bold text-[#0d2b1d] mb-4 text-center">
+          <div className="mt-16 pt-12 border-t border-subtle">
+            <h3 className="text-2xl font-bold text-forest mb-4 text-center">
               Weten wat dit voor uw woning betekent?
             </h3>
-            <p className="text-[#4a5c53] text-center max-w-xl mx-auto mb-8 text-sm sm:text-base">
+            <p className="text-muted-custom text-center max-w-xl mx-auto mb-8 text-sm sm:text-base">
               Vul de gratis woningcheck in en ontvang een helder inzicht in de isolatiemogelijkheden en eventuele subsidies.
             </p>
             <LeadForm defaultService={article.title} sourceContext={`article_${article.slug}`} />

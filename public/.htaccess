@@ -2,21 +2,30 @@
   RewriteEngine On
   RewriteBase /
 
-  # HTTPS redirection (optional, enabled by default on Hostinger SSL)
+  # Force HTTPS
   RewriteCond %{HTTPS} off
   RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-  # Serve sitemap.xml and robots.txt directly
-  RewriteRule ^sitemap\.xml$ sitemap.xml [L]
-  RewriteRule ^robots\.txt$ robots.txt [L]
-
-  # Clean URLs for directories (e.g. /over-ons/ -> /over-ons/index.html)
+  # Serve existing files and directories as-is
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d
-  RewriteCond %{REQUEST_FILENAME}/index.html -f
-  RewriteRule ^(.*)$ $1/index.html [L]
+  RewriteRule ^ - [L]
+
+  # Trailing-slash clean URLs (Next.js static export)
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI}/index.html -f
+  RewriteRule ^(.+?)/?$ $1/index.html [L]
 
   # 404 Fallback
   ErrorDocument 404 /404.html
+</IfModule>
+
+# Protect lead backup logs
+<IfModule mod_authz_core.c>
+  <DirectoryMatch "leads-log">
+    Require all denied
+  </DirectoryMatch>
 </IfModule>
 
 # Browser Caching Headers
@@ -30,4 +39,13 @@
   ExpiresByType image/svg+xml "access plus 1 year"
   ExpiresByType text/css "access plus 1 month"
   ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType application/xml "access plus 1 day"
+  ExpiresByType text/plain "access plus 1 day"
+</IfModule>
+
+# Security headers
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
 </IfModule>

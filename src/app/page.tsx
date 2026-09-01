@@ -25,8 +25,8 @@ export default function HomePage() {
       {/* 4. Core Services (6 Isolatie items) */}
       <ServicesGrid />
 
-      {/* 5. Design Differentiator: De woning als systeem */}
-      <section className="section-py bg-white">
+      {/* 5. Design Differentiator: De woning als systeem — compact on mobile */}
+      <section className="section-py bg-white max-md:py-8">
         <div className="container-custom">
           <HouseSystemDiagram />
         </div>
@@ -48,8 +48,10 @@ export default function HomePage() {
       {/* 9. FAQ Accordion */}
       <FAQSection />
 
-      {/* 10. Final Dark Conversion Banner */}
-      <DarkCTASection />
+      {/* 10. Final Dark Conversion Banner — hidden on mobile (form + WhatsApp already visible) */}
+      <div className="hidden md:block">
+        <DarkCTASection />
+      </div>
     </>
   );
 }

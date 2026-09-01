@@ -1,21 +1,29 @@
 import { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Poppins, Inter } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/ui/FloatingWhatsApp";
 import { siteConfig } from "@/config/site";
 
+const poppins = Poppins({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-display",
+  display: "swap",
+  weight: ["600", "700"],
+});
+
 const inter = Inter({
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   variable: "--font-sans",
   display: "swap",
+  weight: ["400", "500"],
 });
 
 export const metadata: Metadata = {
   title: {
-    default: "Woningisolatie & Subsidiebegeleiding | Thuisverduurzaamd",
-    template: "%s | Thuisverduurzaamd",
+    default: "Woningisolatie & Subsidiebegeleiding | Thuis Verduurzaamd",
+    template: "%s | Thuis Verduurzaamd",
   },
   description: siteConfig.description,
   metadataBase: new URL(siteConfig.url),
@@ -23,7 +31,7 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "Woningisolatie & Subsidiebegeleiding | Thuisverduurzaamd",
+    title: "Woningisolatie & Subsidiebegeleiding | Thuis Verduurzaamd",
     description: "Slimmer Wonen, Beter Leven. Vakkundige woningisolatie en professionele subsidiebegeleiding voor Nederlandse woningeigenaren.",
     url: siteConfig.url,
     siteName: siteConfig.name,
@@ -54,7 +62,7 @@ export default function RootLayout({
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "name": "Thuisverduurzaamd",
+    "name": "Thuis Verduurzaamd",
     "url": siteConfig.url,
     "logo": `${siteConfig.url}/logo.svg`,
     "description": siteConfig.description,
@@ -67,6 +75,7 @@ export default function RootLayout({
       "Vloerisolatie",
       "Spouwmuurisolatie",
       "Dakisolatie",
+      "Zolder- of vlieringvloerisolatie",
       "Gevelisolatie",
       "ISDE Subsidie",
       "Bodemisolatie",
@@ -75,7 +84,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="nl-NL" className={inter.variable}>
+    <html lang="nl-NL" className={`${poppins.variable} ${inter.variable}`}>
       <head>
         <script
           type="application/ld+json"

@@ -7,12 +7,18 @@ export interface SiteConfig {
   whatsappDisplayNumber: string;
   defaultWhatsappMessage: string;
   email: string;
+  address: {
+    street: string;
+    postalCode: string;
+    city: string;
+    full: string;
+  };
   region: string;
   openingHours: string;
 }
 
 export const siteConfig: SiteConfig = {
-  name: "Thuisverduurzaamd",
+  name: "Thuis Verduurzaamd",
   tagline: "Slimmer Wonen, Beter Leven.",
   description: "Onafhankelijk advies, gecertificeerde uitvoering en deskundige subsidiebegeleiding (o.a. ISDE) voor woningisolatie in heel Nederland.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://thuisverduurzaamd.nl",
@@ -21,15 +27,89 @@ export const siteConfig: SiteConfig = {
   whatsappDisplayNumber: "+31 6 12345678",
   defaultWhatsappMessage: "Hallo, ik wil graag weten welke mogelijkheden er zijn voor isolatie en subsidie voor mijn woning.",
   email: process.env.LEAD_NOTIFICATION_EMAIL || "info@thuisverduurzaamd.nl",
+  address: {
+    street: "Amperestraat 11a",
+    postalCode: "1817 DE",
+    city: "Alkmaar",
+    full: "Amperestraat 11a, 1817 DE Alkmaar",
+  },
   region: "Heel Nederland",
   openingHours: "Maandag t/m vrijdag bereikbaar",
 };
+
+export interface IsdeSubsidyRate {
+  id: string;
+  label: string;
+  rate2024: string;
+  rate2025: string;
+  bonus: string;
+  area: string;
+}
+
+export const isdeSubsidyRates: IsdeSubsidyRate[] = [
+  {
+    id: "spouwmuur",
+    label: "Spouwmuurisolatie",
+    rate2024: "€ 4",
+    rate2025: "€ 5,25",
+    bonus: "€ 1,50",
+    area: "10 – 170 m²",
+  },
+  {
+    id: "gevel",
+    label: "Gevelisolatie",
+    rate2024: "€ 19",
+    rate2025: "€ 20,25",
+    bonus: "€ 6",
+    area: "10 – 170 m²",
+  },
+  {
+    id: "bodem",
+    label: "Bodemisolatie",
+    rate2024: "€ 3",
+    rate2025: "€ 3",
+    bonus: "€ 1",
+    area: "20 – 130 m²",
+  },
+  {
+    id: "vloer",
+    label: "Vloerisolatie",
+    rate2024: "€ 5,50",
+    rate2025: "€ 5,50",
+    bonus: "€ 2",
+    area: "20 – 130 m²",
+  },
+  {
+    id: "dak",
+    label: "Dakisolatie",
+    rate2024: "€ 15",
+    rate2025: "€ 16,25",
+    bonus: "€ 5",
+    area: "20 – 200 m²",
+  },
+  {
+    id: "zolder-vlieringvloer",
+    label: "Zolder/vlieringvloerisolatie",
+    rate2024: "€ 4",
+    rate2025: "€ 4",
+    bonus: "€ 1,50",
+    area: "20 – 200 m²",
+  },
+];
 
 export const getWhatsAppUrl = (customMessage?: string) => {
   const message = customMessage || siteConfig.defaultWhatsappMessage;
   const encoded = encodeURIComponent(message);
   return `https://wa.me/${siteConfig.whatsappNumber}?text=${encoded}`;
 };
+
+export interface ServiceContentSection {
+  heading: string;
+  paragraphs?: string[];
+  list?: string[];
+  diagram?: string;
+  note?: string;
+}
 
 export interface ServiceItem {
   id: string;
@@ -41,6 +121,8 @@ export interface ServiceItem {
   subsidyNote: string;
   expectedBenefits: string[];
   specs: { label: string; value: string }[];
+  contentSections?: ServiceContentSection[];
+  images?: { src: string; alt: string }[];
 }
 
 export const servicesData: ServiceItem[] = [
@@ -57,7 +139,7 @@ export const servicesData: ServiceItem[] = [
       { label: "Gemiddelde doorlooptijd", value: "Binnen 1 werkdag geplaatst" },
       { label: "Minimale vereiste Rd-waarde ISDE", value: "3,5 m²K/W" },
       { label: "Aanbrengmethode", value: "Onderzijde vloer via kruipruimte" },
-      { label: "Subsidiebegeleiding", value: "Inbegrepen via Thuisverduurzaamd" }
+      { label: "Subsidiebegeleiding", value: "Inbegrepen via Thuis Verduurzaamd" }
     ]
   },
   {
@@ -115,7 +197,7 @@ export const servicesData: ServiceItem[] = [
     shortDescription: "Aangezien warme lucht stijgt, voorkomt dakisolatie tot wel 30% van het totale warmteverlies van uw woning.",
     fullDescription: "Dakisolatie kan worden toegepast aan de binnenzijde van een schuin dak, of op platte daken. Omdat warmte altijd omhoog stijgt, is het dak vaak het grootste verliespunt van een ongeïsoleerd huis.",
     suitableFor: ["Ongeïsoleerde zolders of vlieringen", "Platte daken van aanbouwen of woonhuizen", "Zolderkamers die als slaap- of werkkamer dienen"],
-    subsidyNote: "Voor dakisolatie of zolder-/vlieringvloerisolatie gelden strikte ISDE-criteria qua oppervlakte en minimale isolatiewaarde (Rd minstens 3,5 m²K/W).",
+    subsidyNote: "Voor dakisolatie gelden strikte ISDE-criteria qua oppervlakte en minimale isolatiewaarde (Rd minstens 3,5 m²K/W).",
     expectedBenefits: ["Warme zolder en constante binnentemperatuur in de winter", "Aangenaam koeler binnenshuis tijdens hete zomers", "Grootste directe impact op het gasverbruik"],
     specs: [
       { label: "Plaatsing", value: "Schuin dak (binnenzijde) of plat dak" },
@@ -123,6 +205,75 @@ export const servicesData: ServiceItem[] = [
       { label: "Ventilatie", value: "Inclusief dampremmende folies" },
       { label: "Aanvraagproces", value: "Dossiercontrole voor RVO" }
     ]
+  },
+  {
+    id: "zolder-vlieringvloerisolatie",
+    title: "Zolder- of vlieringvloerisolatie",
+    slug: "zolder-vlieringvloerisolatie",
+    shortDescription:
+      "Zolder-/vlieringvloerisolatie betekent dat je de vloer van je zolder of vliering isoleert, in plaats van het dak zelf.",
+    fullDescription:
+      "Zolder-/vlieringvloerisolatie betekent dat je de vloer van je zolder of vliering isoleert, in plaats van het dak zelf. Bijvoorbeeld: als je zolder niet verwarmd wordt, leg je isolatiemateriaal tussen of bovenop de balken van de zoldervloer. Daardoor blijft de warmte in de verdieping eronder.",
+    suitableFor: [
+      "U gebruikt de zolder alleen als berging",
+      "U verwarmt de zolder niet",
+      "U bent niet van plan om van de zolder een slaapkamer of werkruimte te maken",
+    ],
+    subsidyNote:
+      "Zolder/vlieringvloerisolatie valt onder de ISDE-regeling (€ 4 per m² in 2024 en 2025+, plus € 1,50 duurzaamheidsbonus). Oppervlakte: 20–200 m². Let op: bij dakisolatie én zolder/vlieringvloerisolatie direct boven elkaar geldt slechts één subsidiebedrag.",
+    expectedBenefits: [
+      "Meestal goedkoper en eenvoudiger dan het dak isoleren",
+      "Minder warmteverlies via een ongebruikte zolder",
+      "Warmere kamers op de verdieping eronder",
+    ],
+    specs: [
+      { label: "Toepassing", value: "Horizontale zolder- of vlieringvloer" },
+      { label: "ISDE-subsidie", value: "€ 4 per m² (2024 en 2025+)" },
+      { label: "Duurzaamheidsbonus", value: "€ 1,50 per m²" },
+      { label: "Oppervlakte-eis", value: "20 – 200 m²" },
+      { label: "Minimale Rd-waarde ISDE", value: "3,5 m²K/W" },
+    ],
+    contentSections: [
+      {
+        heading: "Toelichting",
+        paragraphs: [
+          "Zolder-/vlieringvloerisolatie betekent dat je de vloer van je zolder of vliering isoleert, in plaats van het dak zelf.",
+          "Bijvoorbeeld: als je zolder niet verwarmd wordt, leg je isolatiemateriaal tussen of bovenop de balken van de zoldervloer. Daardoor blijft de warmte in de verdieping eronder.",
+        ],
+      },
+      {
+        heading: "Simpel gezegd",
+        diagram: "Verwarmde woning → isolatie → koude/onverwarmde zolder",
+      },
+      {
+        heading: "Het is vooral interessant wanneer",
+        list: [
+          "je zolder alleen als berging gebruikt",
+          "je de zolder niet verwarmt",
+          "je niet van plan bent om van de zolder een slaapkamer of werkruimte te maken",
+        ],
+      },
+      {
+        heading: "Voordeel",
+        paragraphs: ["Meestal goedkoper en eenvoudiger dan het dak isoleren."],
+      },
+      {
+        heading: "Let op",
+        paragraphs: [
+          "Als je de zolder later wél als leefruimte wilt gebruiken, is dakisolatie doorgaans een betere keuze.",
+        ],
+      },
+    ],
+    images: [
+      {
+        src: "/images/zolder/isolatie-rollen.jpg",
+        alt: "Isolatiemateriaal uitrollen op de zoldervloer",
+      },
+      {
+        src: "/images/zolder/vlieringvloer.jpg",
+        alt: "Afgewerkte vlieringvloerisolatie met dampremmende folie",
+      },
+    ],
   },
   {
     id: "glasisolatie",
@@ -159,7 +310,7 @@ export const faqData: FaqItem[] = [
   },
   {
     question: "Wanneer wordt de ISDE-subsidie aangevraagd?",
-    answer: "Voor particuliere woningeigenaren wordt de ISDE-subsidie conform de RVO-voorwaarden áchteraf aangevraagd, nadat de werkzaamheden zijn uitgevoerd en betaald. Thuisverduurzaamd zorgt ervoor dat alle benodigde uitvoeringsdocumenten, foto's en factuurspecificaties tijdig en compleet klaarliggen voor de aanvraag."
+    answer: "Voor particuliere woningeigenaren wordt de ISDE-subsidie conform de RVO-voorwaarden áchteraf aangevraagd, nadat de werkzaamheden zijn uitgevoerd en betaald. Thuis Verduurzaamd zorgt ervoor dat alle benodigde uitvoeringsdocumenten, foto's en factuurspecificaties tijdig en compleet klaarliggen voor de aanvraag."
   },
   {
     question: "Wat als ik mijn energielabel of exacte spouwdikte niet weet?",
@@ -171,7 +322,7 @@ export const faqData: FaqItem[] = [
   },
   {
     question: "Regelen jullie ook de daadwerkelijke uitvoering?",
-    answer: "Jazeker. Thuisverduurzaamd werkt samen met een zorgvuldig geselecteerd netwerk van gecertificeerde en ervaren isolatiebedrijven. Wij zijn uw vaste aanspreekpunt vanaf de eerste woningcheck tot en met de afronding van uw subsidiedossier."
+    answer: "Jazeker. Thuis Verduurzaamd werkt samen met een zorgvuldig geselecteerd netwerk van gecertificeerde en ervaren isolatiebedrijven. Wij zijn uw vaste aanspreekpunt vanaf de eerste woningcheck tot en met de afronding van uw subsidiedossier."
   }
 ];
 
@@ -197,7 +348,7 @@ export const articlesData: ArticleItem[] = [
       "De Investeringssubsidie duurzame energie en energiebesparing (ISDE) is de belangrijkste landelijke subsidieregeling voor particuliere woningeigenaren in Nederland die hun woning willen isoleren.",
       "Om in aanmerking te komen voor de ISDE-subsidie moeten de isolatiewerkzaamheden worden uitgevoerd door een deskundig en ingeschreven bouw- of isolatiebedrijf. Doe-het-zelf maatregelen komen niet in aanmerking.",
       "Daarnaast gelden er strenge eisen aan de isolatiewaarde (de minimale Rd-waarde per maatregel) en het aantal vierkante meters dat geïsoleerd wordt. Wanneer u binnen 24 maanden twee of meer maatregelen combineert (of combineert met een warmtepomp/zonneboiler), kan het subsidiebedrag per vierkante meter aanzienlijk stijgen.",
-      "Thuisverduurzaamd begeleidt het gehele proces: we verifiëren vooraf of de gekozen materialen voldoen aan de RVO-meldcodelijst en stellen na oplevering het subsidiedossier met u samen."
+      "Thuis Verduurzaamd begeleidt het gehele proces: we verifiëren vooraf of de gekozen materialen voldoen aan de RVO-meldcodelijst en stellen na oplevering het subsidiedossier met u samen."
     ]
   },
   {

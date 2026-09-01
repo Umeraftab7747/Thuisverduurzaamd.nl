@@ -23,10 +23,10 @@ export const FloatingWhatsApp: React.FC = () => {
         target="_blank"
         rel="noopener noreferrer"
         onClick={() => trackWhatsAppClick({ ctaLocation: "floating_button" })}
-        className="flex items-center gap-2.5 bg-[#25D366] hover:bg-[#20bd5a] text-white font-medium text-sm py-3 px-4 rounded-full shadow-lg hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 focus:outline-none focus:ring-3 focus:ring-[#25D366]/40 group"
+        className="flex items-center gap-2 bg-whatsapp hover:opacity-90 text-white font-medium text-sm py-3 px-4 rounded-full shadow-subtle transition-opacity focus:outline-none focus:ring-3 focus:ring-whatsapp/40"
         aria-label="Direct WhatsApp contact opnemen"
       >
-        <MessageSquare className="w-5 h-5 fill-white/20 stroke-white transition-transform group-hover:scale-110" />
+        <MessageSquare className="w-5 h-5" aria-hidden="true" />
         <span className="hidden sm:inline font-semibold">WhatsApp</span>
       </a>
     </div>

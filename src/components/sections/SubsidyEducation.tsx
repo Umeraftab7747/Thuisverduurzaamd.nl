@@ -1,76 +1,72 @@
 import React from "react";
-import { ArrowUpRight } from "lucide-react";
+import { SubsidyRatesTable } from "./SubsidyRatesTable";
 
 export const SubsidyEducation: React.FC = () => {
   const steps = [
     {
       number: "01",
       title: "Woningcheck",
-      description: "We bekijken uw woning en wensen."
+      description: "We bekijken uw woning en wensen.",
     },
     {
       number: "02",
       title: "Isolatie kiezen",
-      description: "Samen bepalen we passende maatregelen."
+      description: "Samen bepalen we passende maatregelen.",
     },
     {
       number: "03",
       title: "Werkzaamheden",
-      description: "De isolatie wordt uitgevoerd door een geschikte vakpartij."
+      description: "Isolatie uitgevoerd door een geschikte vakpartij.",
     },
     {
       number: "04",
       title: "Subsidie aanvragen",
-      description: "Wij helpen bij de benodigde gegevens en aanvraag."
-    }
+      description: "Wij helpen bij de benodigde gegevens en aanvraag.",
+    },
   ];
 
   return (
-    <section className="section-py bg-white border-y border-[#e2e8e3]">
+    <section className="section-py bg-surface-card border-y border-subtle">
       <div className="container-custom">
-        {/* Header */}
-        <div className="max-w-2xl mb-12 lg:mb-16">
-          <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-bold text-[#0d2b1d] tracking-tight leading-tight">
-            Subsidietraject (ISDE)
-          </h2>
-          <p className="mt-3 text-base text-[#4a5c53] sm:text-lg">
+        <div className="max-w-2xl mb-8 md:mb-10">
+          <h2 className="text-heading text-forest">Subsidietraject (ISDE)</h2>
+          <p className="text-muted-custom text-base mt-2">
             Isoleren én kijken welke subsidie mogelijk is
           </p>
         </div>
 
-        {/* Horizontal Process on Desktop / Vertical Timeline on Mobile */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 lg:gap-8 relative mb-14">
-          {/* Subtle connecting process line on desktop */}
-          <div className="hidden md:block absolute top-6 left-0 right-0 h-0.5 bg-[#e2e8e3] -z-0"></div>
-
+        <ol className="grid grid-cols-2 md:grid-cols-4 gap-5 md:gap-8 mb-8 md:mb-10">
           {steps.map((step) => (
-            <div key={step.number} className="relative z-10 bg-white md:bg-transparent pr-4">
-              <div className="w-12 h-12 rounded-2xl bg-[#0d2b1d] text-white flex items-center justify-center font-bold text-base mb-5 shadow-xs border-4 border-white">
-                {step.number}
-              </div>
-              <h3 className="text-xl font-bold text-[#0d2b1d] mb-1.5">
+            <li key={step.number}>
+              <span className="text-label tabular-nums">{step.number}</span>
+              <h3 className="text-base sm:text-lg font-semibold text-forest mt-1 mb-1">
                 {step.title}
               </h3>
-              <p className="text-sm sm:text-base text-[#4a5c53] leading-relaxed">
+              <p className="text-xs sm:text-sm text-muted-custom leading-relaxed">
                 {step.description}
               </p>
-            </div>
+            </li>
           ))}
+        </ol>
+
+        <div className="mb-8 md:mb-10">
+          <h3 className="text-lg font-semibold text-forest mb-4">
+            Indicatieve ISDE-bedragen per m²
+          </h3>
+          <SubsidyRatesTable />
         </div>
 
-        {/* Minimal Official Source Link */}
-        <div className="flex items-center justify-between flex-wrap gap-4 pt-6 border-t border-[#e2e8e3]">
-          <p className="text-xs sm:text-sm text-[#4a5c53]">
-            ISDE-subsidie wordt achteraf aangevraagd volgens de geldende RVO voorwaarden.
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-6 border-t border-subtle">
+          <p className="text-xs sm:text-sm text-muted-custom max-w-xl">
+            ISDE-subsidie wordt achteraf aangevraagd volgens de geldende RVO-voorwaarden.
           </p>
           <a
             href="https://www.rvo.nl/subsidies-financiering/isde/woningeigenaren"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#1b633f] hover:text-[#0d2b1d] transition-colors"
+            className="text-link shrink-0"
           >
-            <span>Bekijk actuele RVO voorwaarden</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
+            Actuele RVO-voorwaarden
           </a>
         </div>
       </div>

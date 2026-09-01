@@ -5,23 +5,23 @@ import { faqData } from "@/config/site";
 import { ChevronDown, HelpCircle } from "lucide-react";
 
 export const FAQSection: React.FC = () => {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   const toggle = (idx: number) => {
     setOpenIndex(openIndex === idx ? null : idx);
   };
 
   return (
-    <section className="section-py bg-white border-t border-[#e2e8e3]">
+    <section className="section-py bg-white border-t border-subtle">
       <div className="container-custom">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-10">
           {/* Header left */}
           <div className="lg:col-span-4">
             <div className="sticky top-28">
-              <h2 className="text-3xl font-bold text-[#0d2b1d] tracking-tight">
+              <h2 className="text-3xl font-bold text-forest tracking-tight">
                 Veelgestelde vragen
               </h2>
-              <p className="text-[#4a5c53] text-sm sm:text-base mt-3 leading-relaxed">
+              <p className="text-muted-custom text-sm sm:text-base mt-3 leading-relaxed">
                 Heeft u een andere vraag over uw woning, energielabel of de ISDE-aanvraag? Neem gerust contact met ons op via WhatsApp.
               </p>
             </div>
@@ -34,10 +34,10 @@ export const FAQSection: React.FC = () => {
               return (
                 <div
                   key={item.question}
-                  className={`rounded-2xl border transition-colors ${
+                  className={`rounded-md border transition-colors ${
                     isOpen
-                      ? "border-[#1b633f] bg-[#faf9f5]"
-                      : "border-[#e2e8e3] bg-white hover:border-[#cbd5e1]"
+                      ? "border-green-brand bg-cream"
+                      : "border-subtle bg-white hover:border-subtle"
                   }`}
                 >
                   <button
@@ -46,14 +46,14 @@ export const FAQSection: React.FC = () => {
                     className="w-full py-4 sm:py-5 px-5 sm:px-6 text-left flex items-center justify-between gap-4 focus:outline-none cursor-pointer"
                     aria-expanded={isOpen}
                   >
-                    <span className="font-bold text-[#0d2b1d] text-base sm:text-lg">
+                    <span className="font-bold text-forest text-base sm:text-lg">
                       {item.question}
                     </span>
                     <div
                       className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-transform duration-200 ${
                         isOpen
-                          ? "bg-[#1b633f] text-white rotate-180"
-                          : "bg-[#f3f6f3] text-[#4a5c53]"
+                          ? "bg-green-brand text-white rotate-180"
+                          : "bg-surface text-muted-custom"
                       }`}
                     >
                       <ChevronDown className="w-4 h-4" />
@@ -61,7 +61,7 @@ export const FAQSection: React.FC = () => {
                   </button>
 
                   {isOpen && (
-                    <div className="px-5 sm:px-6 pb-5 pt-1 text-[#4a5c53] text-sm sm:text-base leading-relaxed border-t border-[#e2e8e3]/60 animate-in fade-in duration-200">
+                    <div className="px-5 sm:px-6 pb-5 pt-1 text-muted-custom text-sm sm:text-base leading-relaxed border-t border-subtle/60 animate-in fade-in duration-200">
                       {item.answer}
                     </div>
                   )}

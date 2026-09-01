@@ -1,88 +1,55 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 
 export const ProblemSolutionSection: React.FC = () => {
   return (
-    <section className="section-py bg-white">
+    <section className="section-py bg-surface-card">
       <div className="container-custom">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          {/* Left: Inspection / Craftsmanship Visual Block with Real Image 2.png */}
-          <div className="lg:col-span-6">
-            <div className="relative rounded-3xl overflow-hidden shadow-xl border border-[#e2e8e3] aspect-[4/3] group hover-lift">
-              {/* Image from public/herosection/2.png */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-10 lg:gap-12 items-start">
+          <div className="hidden md:block lg:col-span-5">
+            <figure className="relative overflow-hidden border border-subtle aspect-[4/3]">
               <Image
                 src="/herosection/2.png"
                 alt="Woningisolatie inspectie en vakmanschap"
                 fill
-                className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
+                sizes="(max-width: 1024px) 100vw, 42vw"
               />
-
-              {/* Gradient Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0d2b1d]/90 via-[#0d2b1d]/30 to-transparent"></div>
-
-              <div className="absolute bottom-6 left-6 right-6 z-10 bg-[#0d2b1d]/85 backdrop-blur-md p-5 rounded-2xl border border-white/20 transition-transform duration-300 group-hover:-translate-y-1">
-                <span className="text-xs font-bold uppercase tracking-widest text-[#84cc16] block mb-1">
-                  Vakmanschap & Opname
-                </span>
-                <p className="text-xs sm:text-sm text-[#d1fae5]/90 leading-relaxed font-medium">
-                  Geen schattingen op afstand, maar een exacte berekening van isolatiewaardes, spouwdiktes en subsidiemogelijkheden.
-                </p>
-              </div>
-            </div>
+              <figcaption className="absolute bottom-0 left-0 right-0 bg-forest/90 px-5 py-4 text-sm text-mint/90 leading-relaxed">
+                Exacte berekening van isolatiewaardes, spouwdiktes en subsidiemogelijkheden — geen schattingen op afstand.
+              </figcaption>
+            </figure>
           </div>
 
-          {/* Right: Concise Editorial 3-Step Value Block */}
-          <div className="lg:col-span-6 space-y-6">
+          <div className="lg:col-span-6 md:col-span-12 lg:col-start-7 space-y-5">
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-[#1b633f] block mb-2">
-                Alles geregeld
-              </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#0d2b1d] tracking-tight leading-tight">
+              <p className="text-label mb-2">Alles geregeld</p>
+              <h2 className="text-heading text-forest">
                 Verduurzamen zonder uitzoekwerk.
               </h2>
             </div>
 
-            <div className="space-y-6 pt-2">
-              <div className="border-l-2 border-[#1b633f] pl-4">
-                <h3 className="text-lg font-bold text-[#0d2b1d]">
-                  Advies voor uw woning
-                </h3>
-                <p className="text-sm sm:text-base text-[#4a5c53] mt-0.5">
-                  We bekijken wat zinvol is.
-                </p>
-              </div>
+            <ol className="space-y-0 editorial-list pt-1">
+              <li className="py-4 first:pt-0">
+                <h3 className="text-lg font-semibold text-forest">Advies voor uw woning</h3>
+                <p className="text-sm sm:text-base text-muted-custom mt-0.5">We bekijken wat zinvol is.</p>
+              </li>
+              <li className="py-4">
+                <h3 className="text-lg font-semibold text-forest">Uitvoering geregeld</h3>
+                <p className="text-sm sm:text-base text-muted-custom mt-0.5">Via een passend netwerk van vakmensen.</p>
+              </li>
+              <li className="py-4">
+                <h3 className="text-lg font-semibold text-forest">Hulp met subsidie</h3>
+                <p className="text-sm sm:text-base text-muted-custom mt-0.5">Wij begeleiden de aanvraag.</p>
+              </li>
+            </ol>
 
-              <div className="border-l-2 border-[#1b633f] pl-4">
-                <h3 className="text-lg font-bold text-[#0d2b1d]">
-                  Uitvoering geregeld
-                </h3>
-                <p className="text-sm sm:text-base text-[#4a5c53] mt-0.5">
-                  Via een passend netwerk van vakmensen.
-                </p>
-              </div>
-
-              <div className="border-l-2 border-[#1b633f] pl-4">
-                <h3 className="text-lg font-bold text-[#0d2b1d]">
-                  Hulp met subsidie
-                </h3>
-                <p className="text-sm sm:text-base text-[#4a5c53] mt-0.5">
-                  Wij begeleiden de aanvraag.
-                </p>
-              </div>
-            </div>
-
-            <div className="pt-2">
-              <Link
-                href="#woningcheck"
-                className="inline-flex items-center gap-2 text-sm sm:text-base font-bold text-[#1b633f] hover:text-[#0d2b1d] transition-colors group"
-              >
-                <span>Bekijk hoe het werkt</span>
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+            <p className="pt-1">
+              <Link href="#woningcheck" className="text-link">
+                Bekijk hoe het werkt
               </Link>
-            </div>
+            </p>
           </div>
         </div>
       </div>

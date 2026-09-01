@@ -8,19 +8,19 @@ import { MessageSquare, ArrowUpRight, ShieldCheck, Mail, MapPin, Clock } from "l
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="bg-[#0d2b1d] text-white pt-16 pb-12 border-t border-[#1f3b2d]">
+    <footer className="bg-forest text-white pt-16 pb-12 border-t border-forest-dark">
       <div className="container-custom">
         {/* Isolatie Partner */}
         <section aria-labelledby="isolatie-partner-title" className="pb-12">
           <div className="mx-auto flex max-w-3xl items-center gap-4 sm:gap-7">
-            <span aria-hidden="true" className="h-px flex-1 bg-[#d1fae5]/30" />
+            <span aria-hidden="true" className="h-px flex-1 bg-mint/30" />
             <h2
               id="isolatie-partner-title"
-              className="shrink-0 text-sm font-semibold tracking-wide text-[#d1fae5]/85 sm:text-base"
+              className="shrink-0 text-sm font-semibold tracking-wide text-mint/85 sm:text-base"
             >
               Isolatie Partner
             </h2>
-            <span aria-hidden="true" className="h-px flex-1 bg-[#d1fae5]/30" />
+            <span aria-hidden="true" className="h-px flex-1 bg-mint/30" />
           </div>
 
           <a
@@ -43,24 +43,24 @@ export const Footer: React.FC = () => {
         </section>
 
         {/* Main Footer Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-14 border-b border-[#1f3b2d]">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-14 border-b border-forest-dark">
           {/* Brand & Purpose Col */}
           <div className="lg:col-span-4 flex flex-col justify-between">
             <div>
-              <p className="text-[#d1fae5]/85 text-sm sm:text-base leading-relaxed max-w-sm">
-                Thuisverduurzaamd helpt Nederlandse woningeigenaren met vakkundige woningisolatie en professionele subsidiebegeleiding (o.a. ISDE). Eén vast aanspreekpunt voor een comfortabeler en energiezuiniger huis.
+              <p className="text-mint/85 text-sm sm:text-base leading-relaxed max-w-sm">
+                Thuis Verduurzaamd helpt Nederlandse woningeigenaren met vakkundige woningisolatie en professionele subsidiebegeleiding (o.a. ISDE). Eén vast aanspreekpunt voor een comfortabeler en energiezuiniger huis.
               </p>
             </div>
 
-            <div className="mt-8 pt-6 border-t border-[#1f3b2d]/60">
+            <div className="mt-8 pt-6 border-t border-forest-dark/60">
               <a
                 href={getWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackWhatsAppClick({ ctaLocation: "footer" })}
-                className="inline-flex items-center gap-2.5 bg-[#84cc16] hover:bg-[#a3e635] text-[#0d2b1d] font-semibold text-sm px-4 py-2.5 rounded-lg transition-colors"
+                className="inline-flex items-center gap-2.5 bg-lime-accent hover:bg-lime-bright text-carbon font-semibold text-sm px-4 py-2.5 rounded-lg transition-colors font-display"
               >
-                <MessageSquare className="w-4 h-4 text-[#0d2b1d]" />
+                <MessageSquare className="w-4 h-4 text-forest" />
                 <span>Stel een vraag via WhatsApp</span>
               </a>
             </div>
@@ -68,10 +68,10 @@ export const Footer: React.FC = () => {
 
           {/* Quick Nav Links */}
           <div className="lg:col-span-2">
-            <h3 className="text-white font-semibold text-sm tracking-wider uppercase mb-4">
+            <h3 className="text-white font-semibold text-sm mb-4">
               Navigatie
             </h3>
-            <ul className="space-y-2.5 text-sm text-[#d1fae5]/75">
+            <ul className="space-y-2.5 text-sm text-mint/75">
               <li>
                 <Link href="/" className="hover:text-white transition-colors">
                   Home
@@ -102,15 +102,15 @@ export const Footer: React.FC = () => {
 
           {/* Isolatie Diensten Links */}
           <div className="lg:col-span-3">
-            <h3 className="text-white font-semibold text-sm tracking-wider uppercase mb-4">
+            <h3 className="text-white font-semibold text-sm mb-4">
               Isolatiemaatregelen
             </h3>
-            <ul className="space-y-2.5 text-sm text-[#d1fae5]/75">
+            <ul className="space-y-2.5 text-sm text-mint/75">
               {servicesData.map((s) => (
                 <li key={s.id}>
                   <Link href={`/${s.slug}`} className="hover:text-white transition-colors flex items-center gap-1 group">
                     <span>{s.title}</span>
-                    <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity text-[#84cc16]" />
+                    <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity text-lime-accent" />
                   </Link>
                 </li>
               ))}
@@ -119,25 +119,30 @@ export const Footer: React.FC = () => {
 
           {/* Practical Info & Transparency */}
           <div className="lg:col-span-3">
-            <h3 className="text-white font-semibold text-sm tracking-wider uppercase mb-4">
+            <h3 className="text-white font-semibold text-sm mb-4">
               Bereikbaarheid & Info
             </h3>
-            <ul className="space-y-3 text-sm text-[#d1fae5]/80">
+            <ul className="space-y-3 text-sm text-mint/80">
               <li className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-[#84cc16] mt-0.5 shrink-0" />
-                <span>Werkgebied: {siteConfig.region}</span>
+                <MapPin className="w-4 h-4 text-lime-accent mt-0.5 shrink-0" />
+                <span>
+                  {siteConfig.address.full}
+                  <span className="block text-mint/60 text-xs mt-0.5">
+                    Werkgebied: {siteConfig.region}
+                  </span>
+                </span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Clock className="w-4 h-4 text-[#84cc16] mt-0.5 shrink-0" />
+                <Clock className="w-4 h-4 text-lime-accent mt-0.5 shrink-0" />
                 <span>{siteConfig.openingHours}</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Mail className="w-4 h-4 text-[#84cc16] mt-0.5 shrink-0" />
+                <Mail className="w-4 h-4 text-lime-accent mt-0.5 shrink-0" />
                 <span>{siteConfig.email}</span>
               </li>
               <li className="flex items-start gap-2.5 pt-2">
-                <ShieldCheck className="w-4 h-4 text-[#84cc16] mt-0.5 shrink-0" />
-                <span className="text-xs text-[#d1fae5]/70">
+                <ShieldCheck className="w-4 h-4 text-lime-accent mt-0.5 shrink-0" />
+                <span className="text-xs text-mint/70">
                   Subsidiebegeleiding conform de geldende RVO en ISDE richtlijnen.
                 </span>
               </li>
@@ -146,9 +151,9 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom Legal & Copyright */}
-        <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[#d1fae5]/60">
+        <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-mint/60">
           <div className="flex items-center gap-6">
-            <span>© {new Date().getFullYear()} Thuisverduurzaamd. Alle rechten voorbehouden.</span>
+            <span>© {new Date().getFullYear()} Thuis Verduurzaamd. Alle rechten voorbehouden.</span>
           </div>
 
           <div className="flex items-center gap-6">
@@ -165,19 +170,19 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Powered by ROAS Solutions */}
-        <div className="mt-10 pt-8 border-t border-[#1f3b2d]/60 flex items-center justify-center">
+        <div className="mt-10 pt-8 border-t border-forest-dark/60 flex items-center justify-center">
           <a
             href="https://roassolutions.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-3.5 text-sm sm:text-base font-semibold text-[#d1fae5]/85 hover:text-white transition-all duration-200 group px-4 py-2 rounded-xl hover:bg-white/5"
+            className="inline-flex items-center gap-3.5 text-sm sm:text-base font-semibold text-mint/85 hover:text-white transition-all duration-200 group px-4 py-2 rounded-xl hover:bg-white/5"
           >
             <span>Powered by</span>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="https://roassolutions.com/wp-content/uploads/2025/10/roas-solution-logo.png"
               alt="ROAS Solutions Logo"
-              className="h-7 sm:h-8 w-auto object-contain brightness-0 invert opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all"
+              className="h-7 sm:h-8 w-auto object-contain brightness-0 invert opacity-90 hover:opacity-100 transition-opacity"
             />
           </a>
         </div>
