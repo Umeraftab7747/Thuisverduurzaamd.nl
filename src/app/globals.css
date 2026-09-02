@@ -449,9 +449,9 @@ select.form-field {
 
 .form-shell {
   border-radius: 1rem;
-  border: 1.5px solid rgb(10 113 60 / 0.2);
+  border: 2px solid rgb(10 113 60 / 0.35);
   background-color: var(--lime-subtle);
-  box-shadow: var(--shadow-subtle);
+  box-shadow: 0 2px 8px rgb(12 51 33 / 0.08);
 }
 
 @media (min-width: 640px) {

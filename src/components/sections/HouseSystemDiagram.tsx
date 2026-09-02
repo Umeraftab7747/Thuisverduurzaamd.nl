@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { brandColors } from "@/config/brand";
 
 interface HouseZone {
@@ -550,16 +551,17 @@ export const HouseSystemDiagram: React.FC = () => {
             </div>
           </dl>
 
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <Link href={`/${currentZone.serviceSlug}`} className="text-link order-2 sm:order-1">
-              Bekijk {currentZone.name.toLowerCase()}
-            </Link>
-
+          <div className="mt-7 flex flex-col gap-3">
             <Link
               href="/#woningcheck"
-              className="btn-primary order-1 w-full font-display sm:order-2 sm:w-auto"
+              className="btn-primary btn-primary-lg w-full font-display shadow-subtle"
             >
-              Doe de woningcheck
+              Doe de gratis woningcheck
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+
+            <Link href={`/${currentZone.serviceSlug}`} className="text-link self-start text-sm">
+              Bekijk {currentZone.name.toLowerCase()}
             </Link>
           </div>
         </div>

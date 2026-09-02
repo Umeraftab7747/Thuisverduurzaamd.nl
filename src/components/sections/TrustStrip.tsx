@@ -11,12 +11,12 @@ export const TrustStrip: React.FC = () => {
       sub: "Actuele ISDE-voorwaarden RVO",
     },
     {
-      title: "Netwerk van uitvoerders",
-      sub: "Gecertificeerde vakmensen",
-    },
-    {
       title: "Eén vast aanspreekpunt",
       sub: "Van woningcheck tot subsidie",
+    },
+    {
+      title: "Eén vaste installatiepartner",
+      sub: "Uitvoering via gecertificeerde collega's",
     },
   ];
 
@@ -26,7 +26,7 @@ export const TrustStrip: React.FC = () => {
         <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4 lg:gap-8">
           {trustItems.map((item) => (
             <li key={item.title}>
-              <p className="text-sm font-semibold leading-snug text-forest sm:text-[15px]">
+              <p className="font-display text-sm font-semibold leading-snug text-forest sm:text-[15px]">
                 {item.title}
               </p>
               <p className="mt-1 text-xs leading-relaxed text-muted-custom sm:text-sm">
