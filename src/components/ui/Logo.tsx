@@ -13,21 +13,26 @@ export const Logo: React.FC<LogoProps> = ({ className = "", variant = "default" 
   return (
     <Link
       href="/"
-      className={`inline-flex items-center group focus:outline-none ${className}`}
+      className={`inline-flex items-center gap-2.5 group focus:outline-none sm:gap-3 ${className}`}
       aria-label="Thuis Verduurzaamd - Home"
     >
-      <div className="relative h-14 sm:h-16 md:h-18 w-56 sm:w-64 md:w-72 flex items-center">
+      <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-xl sm:h-12 sm:w-12 md:h-14 md:w-14">
         <Image
-          src="/Logo/Opera Snapshot_2026-08-27_041613_drive.google.com.png"
-          alt="Thuis Verduurzaamd Logo"
+          src={isLight ? "/branding/logo-dark.jpg" : "/branding/logo-mark.jpg"}
+          alt=""
           fill
           priority
-          className={`object-contain object-left ${
-            isLight ? "brightness-0 invert" : ""
-          }`}
-          sizes="(max-width: 640px) 224px, (max-width: 768px) 256px, 288px"
+          className="object-cover"
+          sizes="56px"
         />
-      </div>
+      </span>
+      <span
+        className={`font-display text-[0.95rem] font-bold leading-tight tracking-tight sm:text-base md:text-lg ${
+          isLight ? "text-white" : "text-forest"
+        }`}
+      >
+        Thuis Verduurzaamd
+      </span>
     </Link>
   );
 };

@@ -38,8 +38,7 @@
 
 | Role | Font | Weights | Usage |
 |------|------|---------|--------|
-| **Primary** | **Poppins** | 600, 700 | Headings, display type, primary buttons |
-| **Secondary** | **Inter** | 400, 500 | Body copy, form labels, navigation, paragraphs |
+| **Primary** | **Poppins** | 400, 500, 600, 700 | Entire site: headings, body, buttons, forms, navigation |
 
 Do not substitute other fonts unless the client updates this guide.
 

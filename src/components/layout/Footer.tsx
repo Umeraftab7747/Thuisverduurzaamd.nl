@@ -5,6 +5,7 @@ import Link from "next/link";
 import { siteConfig, getWhatsAppUrl, servicesData } from "@/config/site";
 import { trackWhatsAppClick } from "@/lib/analytics";
 import { MessageSquare, ArrowUpRight, ShieldCheck, Mail, MapPin, Clock } from "lucide-react";
+import { Logo } from "@/components/ui/Logo";
 
 export const Footer: React.FC = () => {
   return (
@@ -47,6 +48,7 @@ export const Footer: React.FC = () => {
           {/* Brand & Purpose Col */}
           <div className="lg:col-span-4 flex flex-col justify-between">
             <div>
+              <Logo variant="light" className="mb-5" />
               <p className="text-mint/85 text-sm sm:text-base leading-relaxed max-w-sm">
                 Thuis Verduurzaamd helpt Nederlandse woningeigenaren met vakkundige woningisolatie en professionele subsidiebegeleiding (o.a. ISDE). Eén vast aanspreekpunt voor een comfortabeler en energiezuiniger huis.
               </p>

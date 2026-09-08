@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { Poppins, Inter } from "next/font/google";
+import { Poppins } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -9,16 +9,9 @@ import { siteConfig } from "@/config/site";
 
 const poppins = Poppins({
   subsets: ["latin", "latin-ext"],
-  variable: "--font-display",
-  display: "swap",
-  weight: ["600", "700"],
-});
-
-const inter = Inter({
-  subsets: ["latin", "latin-ext"],
   variable: "--font-sans",
   display: "swap",
-  weight: ["400", "500"],
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -65,7 +58,7 @@ export default function RootLayout({
     "@type": "Organization",
     "name": "Thuis Verduurzaamd",
     "url": siteConfig.url,
-    "logo": `${siteConfig.url}/logo.svg`,
+    "logo": `${siteConfig.url}/branding/logo-mark.jpg`,
     "description": siteConfig.description,
     "areaServed": {
       "@type": "Country",
@@ -85,7 +78,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="nl-NL" className={`${poppins.variable} ${inter.variable}`}>
+    <html lang="nl-NL" className={poppins.variable}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: gtmHeadScript }} />
         <script

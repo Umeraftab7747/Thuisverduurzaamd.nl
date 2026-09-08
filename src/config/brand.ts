@@ -1,6 +1,7 @@
 /**
  * Thuis Verduurzaamd — client brand tokens
  * Source: client brand manual (see DESIGN_SYSTEM.md § Client Brand Guide)
+ * Logo assets: public/branding/ (from public/Branding Logo/)
  * All UI must use these tokens — never raw hex in components.
  */
 
@@ -43,7 +44,7 @@ export const brandColors = {
   diagramLabelDark: "#334155",
 } as const;
 
-/** Client typography — Poppins (headings) + Inter (body) */
+/** Client typography — Poppins for the full site (headings + body) */
 export const brandTypography = {
   display: {
     family: "Poppins",
@@ -51,9 +52,9 @@ export const brandTypography = {
     weights: [600, 700] as const,
   },
   body: {
-    family: "Inter",
+    family: "Poppins",
     variable: "--font-sans",
-    weights: [400, 500] as const,
+    weights: [400, 500, 600, 700] as const,
   },
   scale: {
     utility: { size: "0.75rem", lineHeight: "1rem" },

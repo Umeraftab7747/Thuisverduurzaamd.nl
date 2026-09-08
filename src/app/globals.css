@@ -4,7 +4,7 @@
  * Thuis Verduurzaamd — client brand tokens
  * Source: DESIGN_SYSTEM.md (Client Brand Guide) + src/config/brand.ts
  * Colors: Evergreen · Turf Green · Canary Yellow · Carbon Black · Bright Snow
- * Fonts: Poppins (headings) · Inter (body)
+ * Fonts: Poppins (entire site — headings, body, buttons)
  */
 
 @theme {
@@ -44,6 +44,7 @@
 
 @layer base {
   :root {
+    --font-display: var(--font-sans);
     --evergreen: var(--color-evergreen);
     --turf-green: var(--color-turf-green);
     --canary-yellow: var(--color-canary-yellow);
@@ -78,7 +79,7 @@
   body {
     background-color: var(--cream);
     color: var(--ink);
-    font-family: var(--font-sans), Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family: var(--font-sans), Poppins, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 1rem;
     line-height: 1.5;
     font-weight: 400;
