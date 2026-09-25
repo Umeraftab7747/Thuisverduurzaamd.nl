@@ -3,10 +3,13 @@ export interface SiteConfig {
   tagline: string;
   description: string;
   url: string;
+  phoneNumber: string;
+  phoneDisplayNumber: string;
   whatsappNumber: string;
   whatsappDisplayNumber: string;
   defaultWhatsappMessage: string;
   email: string;
+  kvkNumber: string;
   address: {
     street: string;
     postalCode: string;
@@ -22,11 +25,14 @@ export const siteConfig: SiteConfig = {
   tagline: "Slimmer Wonen, Beter Leven.",
   description: "Onafhankelijk advies, gecertificeerde uitvoering en deskundige subsidiebegeleiding (o.a. ISDE) voor woningisolatie in heel Nederland.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://thuisverduurzaamd.nl",
-  // Placeholder WhatsApp configuration centralisation
-  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "31612345678",
-  whatsappDisplayNumber: "+31 6 12345678",
-  defaultWhatsappMessage: "Hallo, ik wil graag weten welke mogelijkheden er zijn voor isolatie en subsidie voor mijn woning.",
+  phoneNumber: process.env.NEXT_PUBLIC_PHONE_NUMBER || "+31722029044",
+  phoneDisplayNumber: "+31 72 202 9044",
+  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "31722029044",
+  whatsappDisplayNumber: "+31 72 202 9044",
+  defaultWhatsappMessage:
+    "Hallo, ik wil graag weten welke mogelijkheden er zijn voor isolatie en subsidie voor mijn woning",
   email: process.env.LEAD_NOTIFICATION_EMAIL || "Adviseur@thuisverduurzaamd.nl",
+  kvkNumber: "42166984",
   address: {
     street: "Amperestraat 11a",
     postalCode: "1817 DE",
@@ -102,6 +108,8 @@ export const getWhatsAppUrl = (customMessage?: string) => {
   const encoded = encodeURIComponent(message);
   return `https://wa.me/${siteConfig.whatsappNumber}?text=${encoded}`;
 };
+
+export const getPhoneUrl = () => `tel:${siteConfig.phoneNumber}`;
 
 export interface ServiceContentSection {
   heading: string;

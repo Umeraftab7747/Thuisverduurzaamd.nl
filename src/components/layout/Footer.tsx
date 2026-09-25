@@ -2,9 +2,9 @@
 
 import React from "react";
 import Link from "next/link";
-import { siteConfig, getWhatsAppUrl, servicesData } from "@/config/site";
+import { siteConfig, getWhatsAppUrl, getPhoneUrl, servicesData } from "@/config/site";
 import { trackWhatsAppClick } from "@/lib/analytics";
-import { MessageSquare, ArrowUpRight, ShieldCheck, Mail, MapPin, Clock } from "lucide-react";
+import { MessageSquare, ArrowUpRight, ShieldCheck, Mail, MapPin, Clock, Phone } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
 
 export const Footer: React.FC = () => {
@@ -139,8 +139,41 @@ export const Footer: React.FC = () => {
                 <span>{siteConfig.openingHours}</span>
               </li>
               <li className="flex items-start gap-2.5">
+                <Phone className="w-4 h-4 text-lime-accent mt-0.5 shrink-0" />
+                <span>
+                  <a
+                    href={getPhoneUrl()}
+                    className="text-white hover:text-lime-accent transition-colors"
+                  >
+                    {siteConfig.phoneDisplayNumber}
+                  </a>
+                  <span className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-xs">
+                    <a
+                      href={getPhoneUrl()}
+                      className="font-semibold text-lime-accent hover:text-white transition-colors"
+                    >
+                      Bel ons
+                    </a>
+                    <a
+                      href={getWhatsAppUrl()}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => trackWhatsAppClick({ ctaLocation: "footer" })}
+                      className="font-semibold text-lime-accent hover:text-white transition-colors"
+                    >
+                      WhatsApp bericht
+                    </a>
+                  </span>
+                </span>
+              </li>
+              <li className="flex items-start gap-2.5">
                 <Mail className="w-4 h-4 text-lime-accent mt-0.5 shrink-0" />
-                <span>{siteConfig.email}</span>
+                <a
+                  href={`mailto:${siteConfig.email}`}
+                  className="hover:text-white transition-colors"
+                >
+                  {siteConfig.email}
+                </a>
               </li>
               <li className="flex items-start gap-2.5 pt-2">
                 <ShieldCheck className="w-4 h-4 text-lime-accent mt-0.5 shrink-0" />
@@ -153,9 +186,10 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom Legal & Copyright */}
-        <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-mint/60">
-          <div className="flex items-center gap-6">
+        <div className="pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-mint/60">
+          <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-6">
             <span>© {new Date().getFullYear()} Thuis Verduurzaamd. Alle rechten voorbehouden.</span>
+            <span>kvk nummer: {siteConfig.kvkNumber}</span>
           </div>
 
           <div className="flex items-center gap-6">

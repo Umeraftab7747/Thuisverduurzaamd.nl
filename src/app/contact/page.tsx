@@ -1,9 +1,9 @@
 import React from "react";
 import { Metadata } from "next";
-import { siteConfig, getWhatsAppUrl } from "@/config/site";
+import { siteConfig, getWhatsAppUrl, getPhoneUrl } from "@/config/site";
 import { LeadForm } from "@/components/forms/LeadForm";
 import { DarkCTASection } from "@/components/sections/DarkCTASection";
-import { MessageSquare, Mail, MapPin, Clock } from "lucide-react";
+import { MessageSquare, Mail, MapPin, Clock, Phone } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Contact | Thuis Verduurzaamd",
@@ -92,10 +92,48 @@ export default function ContactPage() {
                   </div>
 
                   <div className="flex items-start gap-3">
+                    <Phone className="w-5 h-5 text-green-brand shrink-0 mt-0.5" />
+                    <div>
+                      <strong className="text-forest block">Telefoon:</strong>
+                      <a
+                        href={getPhoneUrl()}
+                        className="text-muted-custom hover:text-forest transition-colors"
+                      >
+                        {siteConfig.phoneDisplayNumber}
+                      </a>
+                      <span className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-xs font-semibold">
+                        <a href={getPhoneUrl()} className="text-turf-green hover:text-forest">
+                          Bel ons
+                        </a>
+                        <a
+                          href={getWhatsAppUrl()}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-turf-green hover:text-forest"
+                        >
+                          WhatsApp bericht
+                        </a>
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
                     <Mail className="w-5 h-5 text-green-brand shrink-0 mt-0.5" />
                     <div>
                       <strong className="text-forest block">E-mailadres:</strong>
-                      <span className="text-muted-custom">{siteConfig.email}</span>
+                      <a
+                        href={`mailto:${siteConfig.email}`}
+                        className="text-muted-custom hover:text-forest transition-colors"
+                      >
+                        {siteConfig.email}
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <div>
+                      <strong className="text-forest block">KVK-nummer:</strong>
+                      <span className="text-muted-custom">{siteConfig.kvkNumber}</span>
                     </div>
                   </div>
                 </div>
